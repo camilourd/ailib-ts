@@ -1,0 +1,63 @@
+{
+  "overfit": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe-overfit",
+    "steps": 100,
+    "params": 15771392,
+    "tokenAccuracy": 1.0,
+    "exactMatch": 1.0,
+    "validationTokens": 109
+  },
+  "oneword": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe-oneword",
+    "steps": 10,
+    "params": 15771392,
+    "tokenAccuracy": 0.5777777777777777,
+    "exactMatch": 0.5777777777777777,
+    "validationTokens": 180
+  },
+  "answeronly": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe-answeronly",
+    "steps": 10,
+    "params": 15771392,
+    "tokenAccuracy": 0.5115858073859522,
+    "exactMatch": 0.3333333333333333,
+    "validationTokens": 2762
+  },
+  "tasks": {
+    "checkpoint": "data/gpu/sft5-curriculum.pt",
+    "data": "data/assistant-bpe-curriculum-validation.json",
+    "rows": 180,
+    "tokenAccuracy": 0.3613323678493845,
+    "exactMatch": 0.0,
+    "tokens": 2762,
+    "byTask": {
+      "clasificacion": {
+        "correct": 378,
+        "tokens": 600,
+        "exact": 0,
+        "rows": 60,
+        "tokenAccuracy": 0.63,
+        "exactMatch": 0.0
+      },
+      "copia_corta": {
+        "correct": 311,
+        "tokens": 789,
+        "exact": 0,
+        "rows": 60,
+        "tokenAccuracy": 0.394169835234474,
+        "exactMatch": 0.0
+      },
+      "primera_oracion": {
+        "correct": 309,
+        "tokens": 1373,
+        "exact": 0,
+        "rows": 60,
+        "tokenAccuracy": 0.22505462490895847,
+        "exactMatch": 0.0
+      }
+    }
+  }
+}

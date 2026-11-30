@@ -453,6 +453,50 @@ Añadí una tarea trivial: copiar un fragmento de 4 palabras.
 - 5 épocas no bastan; la clasificación también cayó.
 - El problema no es “resumir”: es **copiar/generar secuencias**.
 
+## F27: tres diagnósticos de capacidad
+
+El currículum a 20 épocas no terminó por contención de GPU; a 5 épocas dio exact 0.
+
+### 1. Sobreajustar 32 ejemplos
+
+100 pasos, LR 1e-3, sin replay:
+
+| Métrica | Valor |
+| --- | ---: |
+| Token accuracy | **1,000** |
+| Exact match | **1,000** |
+
+El modelo **puede copiar** si memoriza. La capacidad no es el problema.
+
+### 2. Copiar una sola palabra
+
+900 ejemplos, 10 épocas, replay:
+
+| Métrica | Valor |
+| --- | ---: |
+| Token accuracy | 0,578 |
+| Exact match | 0,578 |
+
+Copia una palabra el 58% de las veces. Generaliza poco.
+
+### 3. Entrenar solo la respuesta
+
+Sin prompt, solo la respuesta:
+
+| Métrica | Valor |
+| --- | ---: |
+| Token accuracy | 0,512 |
+| Exact match | 0,333 |
+
+El 0,333 vuelve a ser clasificación; no aprende a generar resúmenes.
+
+## Conclusión
+
+- **Capacidad:** sí puede copiar (32 ejemplos → exact 1,0).
+- **Generalización:** copiar una palabra → 0,578.
+- **Secuencia completa:** resumen/primera oración → 0.
+- **El problema es datos/objetivo**, no el tamaño del modelo.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
