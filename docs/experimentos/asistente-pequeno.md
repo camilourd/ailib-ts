@@ -265,6 +265,23 @@ Cambio:
 - Confirma que el borde del prompt influye, pero **no es la causa principal**.
 - El fallo está en la generación/SFT, no solo en el template.
 
+## F20: olvido catastrófico
+
+El SFT no solo falla al generar: también **empeora el modelo base**.
+
+BPB en el corpus F18:
+
+| Dominio | Base test | SFT test | Base validación | SFT validación |
+| --- | ---: | ---: | ---: | ---: |
+| Narrativo | 2,722 | 2,947 | 2,714 | 2,906 |
+| Técnico | 3,347 | 3,596 | 2,715 | 2,955 |
+| Código | 2,089 | 2,312 | 2,285 | 2,509 |
+
+- El BPB sube **~0,22–0,25** en todos los dominios.
+- El SFT con 360 ejemplos, 20 épocas y LR 1e-4 **sobrescribe** el pretraining.
+- Esto explica el colapso: el modelo deja de ser un LM y se convierte en un imitador del dataset.
+- El exact match de 0,333 se paga con **pérdida de lenguaje**.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

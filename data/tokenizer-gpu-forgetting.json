@@ -1,0 +1,30 @@
+{
+  "base": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "data/gpu/f18-mixture-bpe-2k.json",
+    "testSets": {
+      "narrativo": 2.7217083388466934,
+      "tecnico": 3.3468428099864242,
+      "codigo": 2.0893343569517038
+    },
+    "validationSets": {
+      "narrativo": 2.7136583642092247,
+      "tecnico": 2.7145534574079364,
+      "codigo": 2.285243698319937
+    }
+  },
+  "sft": {
+    "checkpoint": "data/gpu/sft20-classic15.pt",
+    "data": "data/gpu/f18-mixture-bpe-2k.json",
+    "testSets": {
+      "narrativo": 2.946589784837531,
+      "tecnico": 3.596328969960811,
+      "codigo": 2.312169874331336
+    },
+    "validationSets": {
+      "narrativo": 2.90639611673691,
+      "tecnico": 2.954594029652284,
+      "codigo": 2.50912484547849
+    }
+  }
+}
