@@ -1,0 +1,166 @@
+# Asistentes pequeños: cómo se entrenan y ejercicio con nuestros finalistas
+
+## Cómo entrenan las grandes empresas
+
+No entrenan un modelo por campo ni le pasan ejemplos uno a uno. Entrenan un modelo generalista y
+luego lo especializan.
+
+### 1. Pretraining
+
+El modelo ve texto crudo y aprende una sola tarea: predecir el siguiente token.
+
+```json
+{"text": "Había una vez un hidalgo..."}
+{"text": "def suma(a, b): return a + b"}
+```
+
+Pipeline:
+
+1. recolectar;
+2. limpiar;
+3. deduplicar;
+4. filtrar calidad, toxicidad y PII;
+5. tokenizar;
+6. empaquetar secuencias;
+7. mezclar dominios con ratios elegidos.
+
+No hay etiquetas de “problema”. El modelo aprende lenguaje, código, conocimiento y patrones.
+
+### 2. SFT: instrucciones
+
+Después se entrena con pares instrucción-respuesta:
+
+```json
+{
+  "messages": [
+    {"role": "system", "content": "Eres un asistente útil."},
+    {"role": "user", "content": "Resume este texto..."},
+    {"role": "assistant", "content": "El texto trata de..."}
+  ]
+}
+```
+
+Detalles:
+
+- el prompt no cuenta en la pérdida;
+- solo se entrena la respuesta;
+- se usa la misma plantilla de chat en entrenamiento e inferencia;
+- se mezclan miles o millones de ejemplos de tareas distintas.
+
+### 3. Preferencias
+
+Se usan pares mejor/peor:
+
+```json
+{"prompt": "Explica la fotosíntesis", "chosen": "...", "rejected": "..."}
+```
+
+Con eso se entrena un reward model, DPO o RLHF.
+
+### 4. Herramientas y RAG
+
+Para datos actuales o cálculo exacto, se enseña al modelo a llamar herramientas y buscar documentos.
+El conocimiento específico no vive necesariamente en los pesos.
+
+### Cómo viajan los datos
+
+```
+archivos → limpieza → tokenización → shards → batches → GPU
+```
+
+Formatos: JSONL, Parquet, WebDataset, TFRecord.
+
+En el batch no viaja texto, viajan tokens:
+
+```text
+input_ids: [101, 234, 55, 908, ...]
+labels:    [234, 55, 908, 12, ...]
+```
+
+## Los 4 mejores modelos que medimos
+
+| # | Tokenizer | Modelo | Params | Pasos | Test | Validación | Semillas |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Unigram 2k | Clásico 5,8M | 5.921.024 | 400 | **2,631** | 2,814 | 3 |
+| 2 | BPE 2k | Modern 15M, `d_ff=960` | 15.178.112 | 200 | **2,700** | 2,692 | 1 |
+| 3 | BPE 2k | Clásico 15M | 15.771.392 | 200 | 2,788 | 2,781 | 3 |
+| 4 | BPE 2k | Modern 5,8M, `d_ff=832` | 6.478.336 | 100 | 2,825 | 2,803 | 3 |
+
+Advertencias:
+
+- El #1 es Quijote/Unigram; los demás son la mezcla F14/BPE.
+- El #2 es una sola semilla.
+- No son comparaciones perfectas: distinto tokenizer, corpus y presupuesto.
+
+## Ejercicio: un asistente extractivo pequeño
+
+No es un ChatGPT. Es un asistente de laboratorio para ver si los modelos aprenden instrucciones.
+
+### Formato
+
+```json
+{
+  "messages": [
+    {"role": "system", "content": "Eres un asistente breve y literal."},
+    {"role": "user", "content": "Resume: <pasaje>"},
+    {"role": "assistant", "content": "<respuesta>"}
+  ]
+}
+```
+
+### Tareas
+
+1. **Resumen:** devolver la primera oración o la idea principal.
+2. **Pregunta:** responder con un span del pasaje.
+3. **Clasificación:** decir si el pasaje es narrativo, técnico o código.
+
+### Datos
+
+- 1.000 ejemplos de entrenamiento.
+- 200 de validación.
+- Generados con plantillas deterministas desde los corpus.
+- Nada de otro LLM: son datos controlados.
+
+### Entrenamiento
+
+- Cargar cada finalista.
+- Añadir tokens de chat (`<|system|>`, `<|user|>`, `<|assistant|>`).
+- Enmascarar el prompt con `-100`.
+- SFT 100–200 pasos.
+- Misma plantilla para los 4.
+
+### Evaluación
+
+- Exact match en clasificación.
+- Token accuracy en la respuesta.
+- ROUGE/BLEU en resumen.
+- Generaciones cualitativas.
+- Comparar antes y después de SFT.
+
+### Limitaciones
+
+- 15M no alcanza para un asistente general.
+- El dataset es sintético y pequeño.
+- El modelo puede copiar el pasaje en vez de razonar.
+- No hay RLHF ni herramientas.
+- Los modelos base no están guardados; habría que reentrenarlos y guardar checkpoints.
+
+## Qué esperar
+
+Un asistente muy limitado:
+
+- responde si el formato es fijo;
+- clasifica;
+- extrae spans;
+- no conversa libremente;
+- puede fallar fuera de las tres tareas.
+
+El ejercicio sirve para medir **aprendizaje de instrucciones y formato**, no inteligencia general.
+
+## Siguiente paso
+
+1. Construir el dataset de 1.200 ejemplos.
+2. Guardar checkpoints de los 4 finalistas.
+3. Implementar SFT con máscara de prompt.
+4. Entrenar y evaluar.
+5. Informe con generaciones y métricas.
