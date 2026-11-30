@@ -72,6 +72,7 @@ def main() -> None:
     parser.add_argument("--replay-data", default=None)
     parser.add_argument("--replay-weight", type=float, default=0.0)
     parser.add_argument("--start-token", action="store_true")
+    parser.add_argument("--activation-checkpoint", action="store_true")
     parser.add_argument("--first-token-weight", type=float, default=1.0)
     parser.add_argument("--rollout-weight", type=float, default=0.0)
     parser.add_argument("--rollout-size", type=int, default=4)
@@ -109,7 +110,7 @@ def main() -> None:
         vocab_size, args.blocks, args.hidden, args.model, args.heads,
         norm_kind="rms" if args.variant == "modern" else "layer",
         ffn_kind="swiglu" if args.variant == "modern" else "relu",
-        activation_checkpoint=True,
+        activation_checkpoint=args.activation_checkpoint,
     ).to(device)
     model.load_state_dict(state)
     vocabulary = vocab_size
