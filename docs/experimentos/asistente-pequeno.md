@@ -160,16 +160,44 @@ Un asistente muy limitado:
 
 El ejercicio sirve para medir **aprendizaje de instrucciones y formato**, no inteligencia general.
 
+## Resultados F18
+
+### Bases
+
+| Modelo | Tokenizer | Params | BPB test | BPB validación |
+| --- | --- | ---: | ---: | ---: |
+| Modern 15M, `d_ff=960` | BPE 2k | 15.178.112 | **2,648** | **2,637** |
+| Clásico 15M | BPE 2k | 15.771.392 | 2,722 | 2,714 |
+| Modern 5,8M, `d_ff=832` | BPE 2k | 6.478.336 | 3,113 | 3,111 |
+| Clásico 5,8M | Unigram 2k | 5.921.024 | 2,777 | 2,759 |
+
+### SFT
+
+20 épocas, solo se entrena la respuesta:
+
+| Modelo | Tokenizer | Token accuracy |
+| --- | --- | ---: |
+| Clásico 15M | BPE 2k | 0,502 |
+| Modern 15M | BPE 2k | 0,498 |
+| Modern 5,8M | BPE 2k | 0,372 |
+| Clásico 5,8M | Unigram 2k | **0,684** |
+
+- En BPE, **clásico y Modern 15M empatan** en token accuracy (~0,50).
+- El Unigram parece mucho mejor, pero **no es comparable**: otro tokenizer y otro conjunto de validación (474 vs 1.929 tokens).
+- No se midió exact match, ROUGE/BLEU ni generaciones todavía.
+- El SFT es de 20 épocas, no 100: el script recorre todo el dataset por paso.
+
 ## Estado
 
 - Dataset generado: `data/assistant-bpe-*.json` y `data/assistant-unigram-*.json`.
 - SFT implementado en `lab/tokenizers/train_sft.py`.
 - Tokenizers F18 comunes en `lab/tokenizers/export-gpu-f18.ts`.
-- Checkpoints base: la corrida de los 4 se detuvo por contención de GPU; no están guardados aún.
-- No hay resultado de SFT todavía.
+- Checkpoints base guardados en `data/gpu/ckpt-*-f18.pt`.
+- Resultados en `data/tokenizer-gpu-f18-bases.json` y `data/tokenizer-gpu-sft.json`.
 
 ## Siguiente paso
 
-1. Reentrenar y guardar los 4 checkpoints base.
-2. Correr SFT sobre cada uno.
-3. Evaluar y comparar.
+1. Evaluar exact match y generaciones, no solo token accuracy.
+2. Igualar dataset/tokenizer para comparar de verdad.
+3. Subir épocas si hay señal.
+4. Probar el modelo fuera de las tres tareas.

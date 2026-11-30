@@ -1,0 +1,34 @@
+[
+  {
+    "checkpoint": "data/gpu/ckpt-modern15-f18.pt",
+    "data": "assistant-bpe",
+    "steps": 20,
+    "params": 15178112,
+    "tokenAccuracy": 0.4976671850699845,
+    "validationTokens": 1929
+  },
+  {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe",
+    "steps": 20,
+    "params": 15771392,
+    "tokenAccuracy": 0.5018144116122343,
+    "validationTokens": 1929
+  },
+  {
+    "checkpoint": "data/gpu/ckpt-modern58-f18.pt",
+    "data": "assistant-bpe",
+    "steps": 20,
+    "params": 6478336,
+    "tokenAccuracy": 0.37221358216692585,
+    "validationTokens": 1929
+  },
+  {
+    "checkpoint": "data/gpu/ckpt-classic58-unigram-f18.pt",
+    "data": "assistant-unigram",
+    "steps": 20,
+    "params": 5921024,
+    "tokenAccuracy": 0.6835443037974683,
+    "validationTokens": 474
+  }
+]
