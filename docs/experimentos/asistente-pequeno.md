@@ -528,6 +528,22 @@ Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 - La copia de una palabra **está aprendiéndose**, pero aún no es fiable.
 - Falta ver si llega a 0,9 con 100 épocas o si se estanca.
 
+## F30: 100 épocas y meseta
+
+15M, 500 ejemplos de copia de una palabra:
+
+| Épocas | Exact |
+| ---: | ---: |
+| 10 | 0,350 |
+| 20 | 0,440 |
+| 50 | 0,570 |
+| **100** | **0,570** |
+
+- Entre 50 y 100 épocas **no hay mejora**.
+- La copia de una palabra se estanca en 0,57.
+- No es presupuesto de épocas: es el dataset/objetivo.
+- 500 ejemplos no alcanzan para generalizar la copia.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

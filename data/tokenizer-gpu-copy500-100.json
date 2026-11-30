@@ -1,0 +1,20 @@
+{
+  "copy500_50": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe-copy500",
+    "steps": 50,
+    "params": 15771392,
+    "tokenAccuracy": 0.57,
+    "exactMatch": 0.57,
+    "validationTokens": 100
+  },
+  "copy500_100": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe-copy500",
+    "steps": 100,
+    "params": 15771392,
+    "tokenAccuracy": 0.57,
+    "exactMatch": 0.57,
+    "validationTokens": 100
+  }
+}
