@@ -116,10 +116,13 @@ No es un ChatGPT. Es un asistente de laboratorio para ver si los modelos aprende
 
 ### Datos
 
-- 1.000 ejemplos de entrenamiento.
-- 200 de validación.
+- BPE: 342 ejemplos de entrenamiento y 81 de validación.
+- Unigram: 113 y 23.
 - Generados con plantillas deterministas desde los corpus.
 - Nada de otro LLM: son datos controlados.
+
+La diferencia de tamaño viene de que cada tokenizer cubre distinto texto y de cuántas unidades
+sobreviven al filtro de longitud. No se rellenó con duplicados.
 
 ### Entrenamiento
 
@@ -157,10 +160,16 @@ Un asistente muy limitado:
 
 El ejercicio sirve para medir **aprendizaje de instrucciones y formato**, no inteligencia general.
 
+## Estado
+
+- Dataset generado: `data/assistant-bpe-*.json` y `data/assistant-unigram-*.json`.
+- SFT implementado en `lab/tokenizers/train_sft.py`.
+- Tokenizers F18 comunes en `lab/tokenizers/export-gpu-f18.ts`.
+- Checkpoints base: la corrida de los 4 se detuvo por contención de GPU; no están guardados aún.
+- No hay resultado de SFT todavía.
+
 ## Siguiente paso
 
-1. Construir el dataset de 1.200 ejemplos.
-2. Guardar checkpoints de los 4 finalistas.
-3. Implementar SFT con máscara de prompt.
-4. Entrenar y evaluar.
-5. Informe con generaciones y métricas.
+1. Reentrenar y guardar los 4 checkpoints base.
+2. Correr SFT sobre cada uno.
+3. Evaluar y comparar.

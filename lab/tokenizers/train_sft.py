@@ -1,0 +1,106 @@
+# F18.2: SFT del asistente extractivo sobre un checkpoint base.
+import argparse
+import json
+import math
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+
+from train_gpu_fair import TransformerLM, evaluate
+
+DATA = Path("data")
+
+
+def load_rows(name: str):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))["rows"]
+
+
+def batch(rows, batch_size: int, generator):
+    order = torch.randperm(len(rows), generator=generator).tolist()
+    for start in range(0, len(order) - batch_size + 1, batch_size):
+        selected = [rows[index] for index in order[start : start + batch_size]]
+        length = max(len(row["input"]) for row in selected)
+        inputs = torch.zeros((len(selected), length), dtype=torch.long)
+        labels = torch.full((len(selected), length), -100, dtype=torch.long)
+        for index, row in enumerate(selected):
+            inputs[index, : len(row["input"])] = torch.tensor(row["input"])
+            labels[index, : len(row["labels"])] = torch.tensor(row["labels"])
+        yield inputs, labels
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--data", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--steps", type=int, default=100)
+    parser.add_argument("--model", type=int, default=384)
+    parser.add_argument("--blocks", type=int, default=8)
+    parser.add_argument("--hidden", type=int, default=960)
+    parser.add_argument("--heads", type=int, default=8)
+    parser.add_argument("--variant", choices=["classic", "modern"], default="modern")
+    parser.add_argument("--lr", type=float, default=1e-4)
+    args = parser.parse_args()
+
+    device = torch.device("cuda")
+    checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
+    vocabulary = checkpoint["model"]["embedding.weight"].shape[0]
+    model = TransformerLM(
+        vocabulary, args.blocks, args.hidden, args.model, args.heads,
+        norm_kind="rms" if args.variant == "modern" else "layer",
+        ffn_kind="swiglu" if args.variant == "modern" else "relu",
+        activation_checkpoint=True,
+    ).to(device)
+    model.load_state_dict(checkpoint["model"])
+    train = load_rows(f"{args.data}-train.json")
+    validation = load_rows(f"{args.data}-validation.json")
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
+    generator = torch.Generator().manual_seed(1)
+    model.train()
+    for step in range(args.steps):
+        optimizer.zero_grad(set_to_none=True)
+        total = 0.0
+        count = 0
+        for inputs, labels in batch(train, 8, generator):
+            inputs = inputs.to(device)
+            labels = labels.to(device)
+            logits = model(inputs)
+            loss = F.cross_entropy(logits.view(-1, vocabulary), labels.view(-1), ignore_index=-100)
+            (loss / max(1, len(train) // 8)).backward()
+            total += loss.item()
+            count += 1
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step()
+        if step % 20 == 0:
+            print(f"paso {step}: {total / max(1, count):.4f}", flush=True)
+
+    model.eval()
+    correct = 0
+    tokens = 0
+    total_tokens = 0
+    with torch.no_grad():
+        for row in validation:
+            inputs = torch.tensor([row["input"]], dtype=torch.long, device=device)
+            labels = torch.tensor(row["labels"], dtype=torch.long, device=device)
+            logits = model(inputs)[0]
+            mask = labels != -100
+            predictions = logits[mask].argmax(dim=-1)
+            targets = labels[mask]
+            correct += int((predictions == targets).sum().item())
+            tokens += int(mask.sum().item())
+            total_tokens += len(labels)
+    result = {
+        "checkpoint": args.checkpoint,
+        "data": args.data,
+        "steps": args.steps,
+        "params": sum(p.numel() for p in model.parameters()),
+        "tokenAccuracy": correct / max(1, tokens),
+        "validationTokens": tokens,
+    }
+    Path(args.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
