@@ -423,6 +423,36 @@ Misma configuración con replay, pero LR `1e-5` en vez de `1e-4`.
 - La generación sigue colapsando a `>`.
 - El gradiente importa para el olvido, pero **no explica el colapso**: con LR bajo tampoco genera.
 
+## F26: diagnóstico por tarea y currículum de copia
+
+### SFT 20 épocas, por tarea
+
+| Tarea | Token accuracy | Exact match |
+| --- | ---: | ---: |
+| Clasificación | **1,000** | **1,000** |
+| Resumen | 0,433 | 0,000 |
+| Primera oración | 0,433 | 0,000 |
+
+- La clasificación **funciona perfecto**: el entrenamiento sí aprende una tarea.
+- Resumen y primera oración **no copian**.
+- El exact 0,333 global era solo clasificación.
+
+### Currículum de copia corta
+
+Añadí una tarea trivial: copiar un fragmento de 4 palabras.
+
+5 épocas, 900 ejemplos, replay:
+
+| Tarea | Token accuracy | Exact match |
+| --- | ---: | ---: |
+| Clasificación | 0,630 | 0,000 |
+| Copia corta | 0,394 | 0,000 |
+| Primera oración | 0,225 | 0,000 |
+
+- Incluso copiar 4 palabras falla en exact.
+- 5 épocas no bastan; la clasificación también cayó.
+- El problema no es “resumir”: es **copiar/generar secuencias**.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

@@ -36,6 +36,7 @@ def main() -> None:
     correct = 0
     tokens = 0
     exact = 0
+    by_task = {}
     with torch.no_grad():
         for row in rows:
             inputs = torch.tensor([row["input"]], dtype=torch.long, device=device)
@@ -44,9 +45,21 @@ def main() -> None:
             mask = labels != -100
             predictions = logits[mask].argmax(dim=-1)
             targets = labels[mask]
-            correct += int((predictions == targets).sum().item())
-            tokens += int(mask.sum().item())
-            exact += int(torch.equal(predictions, targets))
+            row_correct = int((predictions == targets).sum().item())
+            row_tokens = int(mask.sum().item())
+            row_exact = int(torch.equal(predictions, targets))
+            correct += row_correct
+            tokens += row_tokens
+            exact += row_exact
+            task = row.get("task", "sin_tarea")
+            entry = by_task.setdefault(task, {"correct": 0, "tokens": 0, "exact": 0, "rows": 0})
+            entry["correct"] += row_correct
+            entry["tokens"] += row_tokens
+            entry["exact"] += row_exact
+            entry["rows"] += 1
+    for entry in by_task.values():
+        entry["tokenAccuracy"] = entry["correct"] / max(1, entry["tokens"])
+        entry["exactMatch"] = entry["exact"] / max(1, entry["rows"])
     result = {
         "checkpoint": args.checkpoint,
         "data": args.data,
@@ -54,6 +67,7 @@ def main() -> None:
         "tokenAccuracy": correct / max(1, tokens),
         "exactMatch": exact / max(1, len(rows)),
         "tokens": tokens,
+        "byTask": by_task,
     }
     Path(args.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(result)

@@ -1,0 +1,45 @@
+{
+  "sft": {
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "data": "assistant-bpe-curriculum",
+    "steps": 5,
+    "params": 15771392,
+    "tokenAccuracy": 0.3613323678493845,
+    "exactMatch": 0.0,
+    "validationTokens": 2762
+  },
+  "tasks": {
+    "checkpoint": "data/gpu/sft5-curriculum.pt",
+    "data": "data/assistant-bpe-curriculum-validation.json",
+    "rows": 180,
+    "tokenAccuracy": 0.3613323678493845,
+    "exactMatch": 0.0,
+    "tokens": 2762,
+    "byTask": {
+      "clasificacion": {
+        "correct": 378,
+        "tokens": 600,
+        "exact": 0,
+        "rows": 60,
+        "tokenAccuracy": 0.63,
+        "exactMatch": 0.0
+      },
+      "copia_corta": {
+        "correct": 311,
+        "tokens": 789,
+        "exact": 0,
+        "rows": 60,
+        "tokenAccuracy": 0.394169835234474,
+        "exactMatch": 0.0
+      },
+      "primera_oracion": {
+        "correct": 309,
+        "tokens": 1373,
+        "exact": 0,
+        "rows": 60,
+        "tokenAccuracy": 0.22505462490895847,
+        "exactMatch": 0.0
+      }
+    }
+  }
+}

@@ -92,6 +92,8 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-first-replay.json`: F23 peso en el primer token + replay.
 - `tokenizer-gpu-rollout.json`: F24 rollout + replay.
 - `tokenizer-gpu-soft-lr.json`: F25 LR 1e-5 con replay.
+- `tokenizer-gpu-tasks-classic15.json`: F26 exact por tarea.
+- `tokenizer-gpu-curriculum.json`: F26 currículum de copia corta.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.
