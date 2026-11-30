@@ -1,0 +1,390 @@
+[
+  {
+    "checkpoint": "data/gpu/sft20-classic15.pt",
+    "rows": 15,
+    "exact": 0.0,
+    "examples": [
+      {
+        "promptTokens": 83,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 86,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 93,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 85,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 92,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 79,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 89,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "checkpoint": "data/gpu/sft20-modern15.pt",
+    "rows": 15,
+    "exact": 0.0,
+    "examples": [
+      {
+        "promptTokens": 83,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 86,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 93,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 85,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 92,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 79,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 89,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "checkpoint": "data/gpu/sft20-modern58.pt",
+    "rows": 15,
+    "exact": 0.0,
+    "examples": [
+      {
+        "promptTokens": 83,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 86,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 93,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 85,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 92,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 79,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 89,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "checkpoint": "data/gpu/sft20-unigram58.pt",
+    "rows": 15,
+    "exact": 0.0,
+    "examples": [
+      {
+        "promptTokens": 171,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 171,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 185,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 165,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 165,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 179,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 164,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 164,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 178,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 164,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 164,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 178,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 165,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 165,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 179,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      }
+    ]
+  }
+]

@@ -82,6 +82,8 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-sft5.json`: F18 SFT 5 épocas con exact match.
 - `tokenizer-gpu-sft20.json`: F18 SFT 20 épocas con exact match.
 - `tokenizer-gpu-ood.json`: F18 evaluación fuera de dominio (Lazarillo).
+- `tokenizer-gpu-generation.json`: F18 generación libre; todos colapsan a `>`.
+- `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.
 - `assistant-*.json`: datasets de instrucciones BPE/Unigram.
 - `f14-mixture-bpe-2k` (en `data/gpu/`): mezcla F14 con train completo.

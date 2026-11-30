@@ -192,11 +192,29 @@ Dataset estandarizado: **360 train / 81 validación** para BPE y Unigram, con lo
   el tokenizer. En OOD acierta 0 respuestas completas.
 - No se midieron generaciones libres; el exact match es sobre la respuesta token a token.
 
+## Generación libre
+
+15 ejemplos por modelo, greedy, 30 tokens:
+
+| Modelo | Exact | Salida típica |
+| --- | ---: | --- |
+| Clásico 15M | 0,000 | `>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>` |
+| Modern 15M | 0,000 | `>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>` |
+| Modern 5,8M | 0,000 | `>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>` |
+| Unigram 5,8M | 0,000 | `>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>` |
+
+- Todos los modelos **colapsan a repetir `>`** al generar libremente.
+- El exact match teacher-forced de 0,333 no se traduce en generación.
+- Es el fallo más importante del ejercicio: el modelo aprendió a **imitar tokens** en el formato,
+  no a generar respuestas.
+- Posibles causas: SFT pequeño, formato con `<|assistant|>` que termina en `>`, y ausencia de
+  entrenamiento con rollouts/generación.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
 | --- | --- |
-| 1. Exact match y generaciones | exact match medido; generaciones pendientes |
+| 1. Exact match y generaciones | **hecho**: exact match y generación; generación falla |
 | 2. Estandarizar tokenizer/dataset | **hecho**: 360/81 iguales |
 | 3. Subir épocas si hay señal | **hecho**: 20 épocas |
 | 4. Probar fuera de las tres tareas | **hecho**: Lazarillo OOD |
