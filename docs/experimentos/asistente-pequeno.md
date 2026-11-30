@@ -404,6 +404,25 @@ Un aprendizaje incremental razonable sería:
 4. usar LoRA si el modelo crece;
 5. no reemplazar el modelo anterior sin comparar.
 
+## F25: suavizar el gradiente (LR 1e-5)
+
+Misma configuración con replay, pero LR `1e-5` en vez de `1e-4`.
+
+| Métrica | LR 1e-4 | LR 1e-5 |
+| --- | ---: | ---: |
+| Token accuracy | **0,474** | 0,148 |
+| Exact match | **0,333** | 0,000 |
+| BPB narrativo | 2,777 | **2,719** |
+| BPB técnico | 3,371 | **3,339** |
+| BPB código | 2,071 | **2,059** |
+| Generación exact | 0,000 | 0,000 |
+| Salida típica | `>>>>>>>>` | `>>>>>>>>` |
+
+- El LR bajo **protege el pretraining**: BPB casi idéntico al base, incluso mejor en código.
+- Pero **no aprende el SFT**: token accuracy 0,148 y exact 0.
+- La generación sigue colapsando a `>`.
+- El gradiente importa para el olvido, pero **no explica el colapso**: con LR bajo tampoco genera.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
