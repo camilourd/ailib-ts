@@ -1,0 +1,61 @@
+{
+  "base": {
+    "name": "f18-mixture-bpe-grammar",
+    "seed": 1,
+    "arch": "transformer",
+    "variant": "classic",
+    "learningRate": 0.0003,
+    "schedule": "none",
+    "weightDecay": 0.0,
+    "dropout": 0.0,
+    "layerScale": false,
+    "tieEmbedding": false,
+    "moeExperts": 0,
+    "moeTopK": 1,
+    "moeRandom": false,
+    "moeBalance": 0.0,
+    "batchSize": 2,
+    "gradAccum": 4,
+    "activationCheckpoint": true,
+    "startStep": 0,
+    "resumedFrom": null,
+    "blocks": 8,
+    "hidden": 1536,
+    "vocabulary": 2081,
+    "parameters": 15796769,
+    "peakMemoryMB": 330.2802734375,
+    "seconds": 45.752121686935425,
+    "tokensPerSecond": 4476.295141050931,
+    "bpb_test": 2.7162169988164173,
+    "bpb_external": 2.699442262546064,
+    "moeUsage": [],
+    "domainBpb": {
+      "narrativo": 2.7162169988164173,
+      "tecnico": 3.3385553353837225,
+      "codigo": 2.180050567180375
+    },
+    "domainMoeUsage": {
+      "narrativo": [],
+      "tecnico": [],
+      "codigo": []
+    },
+    "device": "cuda"
+  },
+  "sft": {
+    "checkpoint": "data/gpu/ckpt-classic15-grammar.pt",
+    "data": "assistant-bpe-grammar",
+    "steps": 20,
+    "params": 15796769,
+    "tokenAccuracy": 0.5064766839378239,
+    "exactMatch": 0.3333333333333333,
+    "validationTokens": 1544
+  },
+  "ood": {
+    "checkpoint": "data/gpu/sft20-grammar.pt",
+    "data": "data/assistant-bpe-grammar-ood.json",
+    "rows": 150,
+    "tokenAccuracy": 0.492866847826087,
+    "exactMatch": 0.3333333333333333,
+    "tokens": 2944
+  }
+}

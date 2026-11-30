@@ -226,6 +226,22 @@ Dataset estandarizado: **360 train / 81 validación** para BPE y Unigram, con lo
 - La generación sigue colapsando a `>`.
 - Conclusión: la morfología ayuda marginalmente al LM, **no al asistente**.
 
+## Variante gramatical
+
+Además del híbrido, probé clíticos, contracciones, signos `¿¡«»`, multipalabra y diminutivos.
+
+| Etapa | BPE 2k | Híbrido | Gramática |
+| --- | ---: | ---: | ---: |
+| BPB test | 2,722 | **2,701** | 2,716 |
+| BPB validación | 2,714 | **2,691** | 2,699 |
+| SFT token accuracy | **0,520** | 0,514 | 0,506 |
+| SFT exact | **0,333** | **0,333** | **0,333** |
+| OOD exact | **0,333** | **0,333** | **0,333** |
+
+- La variante gramatical mejora el BPB base por ~0,006 frente a BPE puro, pero **pierde contra el híbrido**.
+- En el asistente queda **igual o peor**: token accuracy 0,506, exact 0,333, OOD 0,333.
+- Generación gramatical: no medida; los otros cuatro ya colapsaban a `>`.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
