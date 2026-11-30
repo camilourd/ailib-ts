@@ -501,8 +501,16 @@ El 0,333 vuelve a ser clasificación; no aprende a generar resúmenes.
 
 Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 
-La corrida de 3 épocas con batch 64 y replay **no terminó** por contención de GPU; no hay
-resultado de exactitud todavía.
+1 época, batch 256, sin replay:
+
+| Métrica | Valor |
+| --- | ---: |
+| Token accuracy | 0,191 |
+| Exact match | 0,000 |
+
+- Una época no basta.
+- 3 épocas no terminaron por contención de GPU.
+- No hay resultado de 5k con épocas suficientes.
 
 ## Estado de las 4 tareas siguientes
 
