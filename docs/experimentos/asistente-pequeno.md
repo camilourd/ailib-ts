@@ -173,6 +173,8 @@ El ejercicio sirve para medir **aprendizaje de instrucciones y formato**, no int
 
 ### SFT
 
+Dataset estandarizado: **360 train / 81 validación** para BPE y Unigram, con los mismos ejemplos.
+
 20 épocas, solo se entrena la respuesta:
 
 | Modelo | Tokenizer | Token accuracy |
@@ -180,12 +182,31 @@ El ejercicio sirve para medir **aprendizaje de instrucciones y formato**, no int
 | Clásico 15M | BPE 2k | 0,502 |
 | Modern 15M | BPE 2k | 0,498 |
 | Modern 5,8M | BPE 2k | 0,372 |
-| Clásico 5,8M | Unigram 2k | **0,684** |
+| Clásico 5,8M | Unigram 2k | 0,684 |
 
-- En BPE, **clásico y Modern 15M empatan** en token accuracy (~0,50).
-- El Unigram parece mucho mejor, pero **no es comparable**: otro tokenizer y otro conjunto de validación (474 vs 1.929 tokens).
-- No se midió exact match, ROUGE/BLEU ni generaciones todavía.
-- El SFT es de 20 épocas, no 100: el script recorre todo el dataset por paso.
+5 épocas, con exact match:
+
+| Modelo | Token accuracy | Exact match |
+| --- | ---: | ---: |
+| Clásico 15M | 0,307 | 0,000 |
+| Modern 15M | 0,281 | 0,000 |
+| Modern 5,8M | 0,195 | 0,000 |
+| Clásico 5,8M Unigram | 0,075 | 0,000 |
+
+- **Ningún modelo acierta una respuesta completa** a 5 épocas.
+- A 20 épocas la token accuracy sube a ~0,5 en BPE, pero no se midió exact match.
+- El Unigram a 20 épocas parecía bueno (0,684), pero con el dataset estandarizado y 5 épocas
+  cae a 0,075: el resultado anterior estaba inflado por el dataset distinto.
+- Esto es un asistente **muy** limitado, no un chatbot.
+
+## Estado de las 4 tareas siguientes
+
+| Tarea | Estado |
+| --- | --- |
+| 1. Exact match y generaciones | exact match medido; generaciones pendientes |
+| 2. Estandarizar tokenizer/dataset | **hecho**: 360/81 iguales |
+| 3. Subir épocas si hay señal | 20 épocas medidas; exact match a 20 pendiente |
+| 4. Probar fuera de las tres tareas | pendiente |
 
 ## Estado
 

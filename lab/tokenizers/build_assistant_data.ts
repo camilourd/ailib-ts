@@ -28,8 +28,9 @@ function examples(text: string, domain: string, limit: number): Array<{ instruct
     const units = sentences(text, domain);
     const result: Array<{ instruction: string; passage: string; answer: string }> = [];
     for (let index = 0; index + 1 < units.length && result.length < limit; index++) {
-        const passage = `${units[index]} ${units[index + 1]}`;
-        const first = units[index] as string;
+        const first = (units[index] as string).slice(0, 50);
+        const second = (units[index + 1] as string).slice(0, 30);
+        const passage = `${first} ${second}`;
         result.push({ instruction: "Resume el pasaje en una sola oración.", passage, answer: first });
         result.push({ instruction: "¿Cuál es la primera oración del pasaje?", passage, answer: first });
         result.push({ instruction: "Clasifica el dominio: narrativo, técnico o código.", passage, answer: domain });

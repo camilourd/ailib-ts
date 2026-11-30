@@ -34,6 +34,7 @@ def main() -> None:
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--data", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--save", default=None)
     parser.add_argument("--steps", type=int, default=100)
     parser.add_argument("--model", type=int, default=384)
     parser.add_argument("--blocks", type=int, default=8)
@@ -79,6 +80,8 @@ def main() -> None:
     correct = 0
     tokens = 0
     total_tokens = 0
+    exact = 0
+    exact_total = 0
     with torch.no_grad():
         for row in validation:
             inputs = torch.tensor([row["input"]], dtype=torch.long, device=device)
@@ -90,14 +93,31 @@ def main() -> None:
             correct += int((predictions == targets).sum().item())
             tokens += int(mask.sum().item())
             total_tokens += len(labels)
+            exact += int(torch.equal(predictions, targets))
+            exact_total += 1
     result = {
         "checkpoint": args.checkpoint,
         "data": args.data,
         "steps": args.steps,
         "params": sum(p.numel() for p in model.parameters()),
         "tokenAccuracy": correct / max(1, tokens),
+        "exactMatch": exact / max(1, exact_total),
         "validationTokens": tokens,
     }
+    if args.save is not None:
+        torch.save(
+            {
+                "model": model.state_dict(),
+                "modelConfig": {
+                    "model": args.model,
+                    "blocks": args.blocks,
+                    "hidden": args.hidden,
+                    "heads": args.heads,
+                    "variant": args.variant,
+                },
+            },
+            args.save,
+        )
     Path(args.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(result)
 

@@ -79,6 +79,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-f17-seed1.json`: F17 cosine bajo y Modern 15M, seed 1.
 - `tokenizer-gpu-f18-bases.json`: F18 bases comunes para SFT.
 - `tokenizer-gpu-sft.json`: F18 SFT de los 4 finalistas.
+- `tokenizer-gpu-sft5.json`: F18 SFT 5 épocas con exact match.
 - `assistant-*.json`: datasets de instrucciones BPE/Unigram.
 - `f14-mixture-bpe-2k` (en `data/gpu/`): mezcla F14 con train completo.
 - `morphology-reference.json`: F10.0, 800 formas verbales finitas con tallo/sufijo/tiempo.
