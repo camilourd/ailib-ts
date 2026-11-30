@@ -23,11 +23,10 @@ function phrases(text: string, domain: string): string[] {
         for (let length = 1; length <= 5 && length <= words.length; length++) {
             for (let start = 0; start + length <= words.length; start++) {
                 result.push(words.slice(start, start + length).join(" "));
-                if (result.length >= 500) break;
             }
         }
     }
-    return result;
+    return result.slice(0, 500);
 }
 
 const raw = new BPETokenizer();
