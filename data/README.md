@@ -95,6 +95,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-tasks-classic15.json`: F26 exact por tarea.
 - `tokenizer-gpu-curriculum.json`: F26 currículum de copia corta.
 - `tokenizer-gpu-diagnostics.json`: F27 sobreajuste, una palabra y solo respuesta.
+- `assistant-bpe-copy5k-*.json`: F28 corpus de copia de 5.000 ejemplos.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

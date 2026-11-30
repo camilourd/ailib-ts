@@ -497,6 +497,13 @@ El 0,333 vuelve a ser clasificación; no aprende a generar resúmenes.
 - **Secuencia completa:** resumen/primera oración → 0.
 - **El problema es datos/objetivo**, no el tamaño del modelo.
 
+## F28: intento de copia a 5.000 ejemplos
+
+Se generaron 5.000 ejemplos de copia de 1–5 palabras.
+
+La corrida de 3 épocas con batch 64 y replay **no terminó** por contención de GPU; no hay
+resultado de exactitud todavía.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
