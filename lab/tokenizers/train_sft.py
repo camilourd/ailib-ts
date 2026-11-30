@@ -46,6 +46,7 @@ def main() -> None:
     parser.add_argument("--replay-data", default=None)
     parser.add_argument("--replay-weight", type=float, default=0.0)
     parser.add_argument("--start-token", action="store_true")
+    parser.add_argument("--first-token-weight", type=float, default=1.0)
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -99,7 +100,19 @@ def main() -> None:
             inputs = inputs.to(device)
             labels = labels.to(device)
             logits = model(inputs)
-            loss = F.cross_entropy(logits.view(-1, vocabulary), labels.view(-1), ignore_index=-100)
+            if args.first_token_weight > 1.0:
+                losses = F.cross_entropy(
+                    logits.view(-1, vocabulary), labels.view(-1), ignore_index=-100, reduction="none"
+                ).view_as(labels)
+                weights = torch.ones_like(labels, dtype=torch.float32)
+                for row in range(labels.shape[0]):
+                    answer = (labels[row] != -100).nonzero(as_tuple=False)
+                    if len(answer) > 0:
+                        weights[row, int(answer[0])] = args.first_token_weight
+                mask = (labels != -100).float()
+                loss = (losses * weights).sum() / mask.sum().clamp_min(1.0)
+            else:
+                loss = F.cross_entropy(logits.view(-1, vocabulary), labels.view(-1), ignore_index=-100)
             (loss / max(1, len(train) // args.batch_size)).backward()
             total += loss.item()
             count += 1

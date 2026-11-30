@@ -334,6 +334,24 @@ El token no se entrena como respuesta: solo marca el inicio. Se combinó con rep
 - El replay sigue protegiendo el BPB.
 - La generación sigue colapsando a `>`.
 
+## F23: peso en el primer token
+
+Además del replay, multipliqué por 10 la pérdida del **primer token de cada respuesta**.
+
+| Métrica | Replay | Replay + primer token ×10 |
+| --- | ---: | ---: |
+| Token accuracy | **0,474** | 0,445 |
+| Exact match | **0,333** | 0,222 |
+| BPB narrativo | 2,777 | **2,750** |
+| BPB técnico | 3,371 | 3,360 |
+| Generación exact | 0,000 | 0,000 |
+| Salida típica | `>>>>>>>>` | `>>>>>>>>` |
+
+- Ponderar el primer token **empeora** token accuracy y exact match.
+- El BPB mejora un poco, pero no compensa.
+- La generación sigue colapsando a `>`.
+- El problema no es solo el primer token: el modelo no aprende la secuencia de respuesta.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
