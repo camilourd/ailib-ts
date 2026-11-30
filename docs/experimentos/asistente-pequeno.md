@@ -282,6 +282,34 @@ BPB en el corpus F18:
 - Esto explica el colapso: el modelo deja de ser un LM y se convierte en un imitador del dataset.
 - El exact match de 0,333 se paga con **pérdida de lenguaje**.
 
+## F21: replay del pretraining
+
+Cada paso del SFT añade una pérdida de lenguaje sobre un lote del corpus original:
+
+```
+L = L_SFT + λ · L_LM
+```
+
+con `λ = 1`.
+
+| Dominio | Base test | SFT sin replay | SFT con replay |
+| --- | ---: | ---: | ---: |
+| Narrativo | **2,722** | 2,947 | 2,777 |
+| Técnico | **3,347** | 3,596 | 3,371 |
+| Código | 2,089 | 2,312 | **2,071** |
+
+| Métrica | Sin replay | Con replay |
+| --- | ---: | ---: |
+| Token accuracy | **0,520** | 0,474 |
+| Exact match | **0,333** | **0,333** |
+| Generación exact | 0,000 | 0,000 |
+| Salida típica | `>>>>>>>>` | `>>>>>>>>` |
+
+- El replay **reduce mucho el olvido**: narrativo 2,947 → 2,777; técnico 3,596 → 3,371; código incluso mejora.
+- Pero no vuelve al base en narrativo/técnico (2,722 / 3,347).
+- El exact match sigue en 0,333 y la generación sigue colapsando a `>`.
+- **El replay arregla el olvido, no la generación.** Son dos problemas separados.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

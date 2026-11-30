@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from train_gpu_fair import TransformerLM, evaluate
+from train_gpu_fair import CONTEXT, TransformerLM, evaluate
 
 DATA = Path("data")
 
@@ -43,6 +43,8 @@ def main() -> None:
     parser.add_argument("--variant", choices=["classic", "modern"], default="modern")
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--replay-data", default=None)
+    parser.add_argument("--replay-weight", type=float, default=0.0)
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -57,6 +59,10 @@ def main() -> None:
     model.load_state_dict(checkpoint["model"])
     train = load_rows(f"{args.data}-train.json")
     validation = load_rows(f"{args.data}-validation.json")
+    replay = None
+    if args.replay_data is not None and args.replay_weight > 0:
+        payload = json.loads(Path(args.replay_data).read_text(encoding="utf-8"))
+        replay = torch.tensor(payload["trainTokens"], dtype=torch.long, device=device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     generator = torch.Generator().manual_seed(1)
     model.train()
@@ -73,6 +79,13 @@ def main() -> None:
             total += loss.item()
             count += 1
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if replay is not None:
+            starts = torch.randint(0, len(replay) - CONTEXT - 1, (16,), generator=generator).to(device)
+            x = torch.stack([replay[start : start + CONTEXT] for start in starts])
+            y = torch.stack([replay[start + 1 : start + CONTEXT + 1] for start in starts])
+            replay_logits = model(x)
+            replay_loss = F.cross_entropy(replay_logits.view(-1, vocabulary), y.view(-1))
+            (args.replay_weight * replay_loss).backward()
         optimizer.step()
         if step % 20 == 0:
             print(f"paso {step}: {total / max(1, count):.4f}", flush=True)
