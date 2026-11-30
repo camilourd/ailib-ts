@@ -310,6 +310,30 @@ con `λ = 1`.
 - El exact match sigue en 0,333 y la generación sigue colapsando a `>`.
 - **El replay arregla el olvido, no la generación.** Son dos problemas separados.
 
+## F22: token de inicio de respuesta
+
+Añadí un **token especial de inicio** al vocabulario y al embedding, justo después de
+`<|assistant|>`:
+
+```
+<|assistant|> [START] <respuesta>
+```
+
+El token no se entrena como respuesta: solo marca el inicio. Se combinó con replay.
+
+| Métrica | Replay | Replay + START |
+| --- | ---: | ---: |
+| Token accuracy | 0,474 | 0,474 |
+| Exact match | 0,333 | 0,333 |
+| BPB narrativo | 2,777 | 2,776 |
+| BPB técnico | 3,371 | 3,371 |
+| Generación exact | 0,000 | 0,000 |
+| Salida típica | `>>>>>>>>` | `>>>>>>>>` |
+
+- El token de inicio **no cambia nada**.
+- El replay sigue protegiendo el BPB.
+- La generación sigue colapsando a `>`.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

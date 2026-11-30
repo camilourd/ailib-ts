@@ -45,20 +45,45 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--replay-data", default=None)
     parser.add_argument("--replay-weight", type=float, default=0.0)
+    parser.add_argument("--start-token", action="store_true")
     args = parser.parse_args()
 
     device = torch.device("cuda")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
-    vocabulary = checkpoint["model"]["embedding.weight"].shape[0]
+    old_vocabulary = checkpoint["model"]["embedding.weight"].shape[0]
+    vocab_size = old_vocabulary + (1 if args.start_token else 0)
+    train = load_rows(f"{args.data}-train.json")
+    validation = load_rows(f"{args.data}-validation.json")
+    if args.start_token:
+        def with_start(rows):
+            result = []
+            for row in rows:
+                index = next(i for i, label in enumerate(row["labels"]) if label != -100)
+                result.append({
+                    "input": row["input"][:index] + [old_vocabulary] + row["input"][index:],
+                    "labels": [-100] * (index + 1) + row["labels"][index:],
+                    "answer": row.get("answer", ""),
+                })
+            return result
+        train = with_start(train)
+        validation = with_start(validation)
+    state = checkpoint["model"]
+    if args.start_token:
+        old_embedding = state["embedding.weight"]
+        start_embedding = old_embedding.mean(dim=0, keepdim=True)
+        state["embedding.weight"] = torch.cat([old_embedding, start_embedding], dim=0)
+        if "output.weight" in state:
+            old_output = state["output.weight"]
+            state["output.weight"] = torch.cat([old_output, old_output.mean(dim=0, keepdim=True)], dim=0)
+            state["output.bias"] = torch.cat([state["output.bias"], torch.zeros(1, device=device)])
     model = TransformerLM(
-        vocabulary, args.blocks, args.hidden, args.model, args.heads,
+        vocab_size, args.blocks, args.hidden, args.model, args.heads,
         norm_kind="rms" if args.variant == "modern" else "layer",
         ffn_kind="swiglu" if args.variant == "modern" else "relu",
         activation_checkpoint=True,
     ).to(device)
-    model.load_state_dict(checkpoint["model"])
-    train = load_rows(f"{args.data}-train.json")
-    validation = load_rows(f"{args.data}-validation.json")
+    model.load_state_dict(state)
+    vocabulary = vocab_size
     replay = None
     if args.replay_data is not None and args.replay_weight > 0:
         payload = json.loads(Path(args.replay_data).read_text(encoding="utf-8"))

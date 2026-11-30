@@ -88,6 +88,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-boundary-v2.json`: F19 borde del prompt con salto de línea.
 - `tokenizer-gpu-forgetting.json`: F20 olvido catastrófico base vs SFT.
 - `tokenizer-gpu-replay.json`: F21 SFT con replay del pretraining.
+- `tokenizer-gpu-start-replay.json`: F22 token de inicio + replay.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.
