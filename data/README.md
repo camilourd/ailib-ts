@@ -98,6 +98,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `assistant-bpe-copy5k-*.json`: F28 corpus de copia de 5.000 ejemplos.
 - `assistant-bpe-copy1word-*.json`: F28 copia de una palabra.
 - `tokenizer-gpu-copy5k-fast.json`: F28 copia 5k, 1 época.
+- `tokenizer-gpu-copy500.json`: F29 copia 1 palabra, 10/20/50 épocas.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

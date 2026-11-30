@@ -512,6 +512,22 @@ Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 - 3 épocas no terminaron por contención de GPU.
 - No hay resultado de 5k con épocas suficientes.
 
+## F29: copia de una palabra con más épocas
+
+500 ejemplos de copia de una palabra, batch 64, sin replay:
+
+| Modelo | Épocas | Token accuracy | Exact |
+| --- | ---: | ---: | ---: |
+| 5,8M Modern | 10 | 0,110 | 0,110 |
+| 15M clásico | 10 | 0,350 | 0,350 |
+| 15M clásico | 20 | 0,440 | 0,440 |
+| **15M clásico** | **50** | **0,570** | **0,570** |
+
+- Más épocas **sí mejoran**: 0,35 → 0,44 → 0,57.
+- El 15M supera claramente al 5,8M.
+- La copia de una palabra **está aprendiéndose**, pero aún no es fiable.
+- Falta ver si llega a 0,9 con 100 épocas o si se estanca.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
