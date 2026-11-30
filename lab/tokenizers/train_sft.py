@@ -29,6 +29,32 @@ def batch(rows, batch_size: int, generator):
         yield inputs, labels
 
 
+def rollout_loss(model, rows, generator, device, vocabulary, size):
+    chosen = [rows[index] for index in torch.randperm(len(rows), generator=generator)[:size].tolist()]
+    total = torch.zeros((), device=device)
+    count = 0
+    for row in chosen:
+        index = next(i for i, label in enumerate(row["labels"]) if label != -100)
+        prompt = row["input"][:index]
+        target = row["labels"][index:]
+        if len(target) < 2:
+            continue
+        sequence = list(prompt)
+        with torch.no_grad():
+            for _ in range(min(len(target), 20)):
+                window = torch.tensor([sequence[-CONTEXT:]], dtype=torch.long, device=device)
+                sequence.append(int(model(window)[0, -1].argmax().item()))
+        generated = sequence[len(prompt) :]
+        inputs = torch.tensor([prompt + generated[:-1]], dtype=torch.long, device=device)
+        labels = torch.tensor([[-100] * max(0, len(prompt) - 1) + target[: len(generated)]], dtype=torch.long, device=device)
+        logits = model(inputs)
+        total = total + F.cross_entropy(
+            logits.reshape(-1, vocabulary), labels.reshape(-1), ignore_index=-100
+        )
+        count += 1
+    return total / max(1, count)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True)
@@ -47,6 +73,8 @@ def main() -> None:
     parser.add_argument("--replay-weight", type=float, default=0.0)
     parser.add_argument("--start-token", action="store_true")
     parser.add_argument("--first-token-weight", type=float, default=1.0)
+    parser.add_argument("--rollout-weight", type=float, default=0.0)
+    parser.add_argument("--rollout-size", type=int, default=4)
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -124,6 +152,9 @@ def main() -> None:
             replay_logits = model(x)
             replay_loss = F.cross_entropy(replay_logits.view(-1, vocabulary), y.view(-1))
             (args.replay_weight * replay_loss).backward()
+        if args.rollout_weight > 0:
+            rollout = rollout_loss(model, train, generator, device, vocabulary, args.rollout_size)
+            (args.rollout_weight * rollout).backward()
         optimizer.step()
         if step % 20 == 0:
             print(f"paso {step}: {total / max(1, count):.4f}", flush=True)

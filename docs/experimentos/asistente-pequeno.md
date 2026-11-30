@@ -352,6 +352,58 @@ Además del replay, multipliqué por 10 la pérdida del **primer token de cada r
 - La generación sigue colapsando a `>`.
 - El problema no es solo el primer token: el modelo no aprende la secuencia de respuesta.
 
+## F24: rollout
+
+Entrenamiento con las propias predicciones:
+
+- el modelo genera una respuesta;
+- se entrena sobre ese prefijo generado;
+- se compara con la respuesta correcta;
+- peso 0,5, tamaño 4, más replay;
+- 10 épocas.
+
+| Métrica | Replay | Rollout + replay |
+| --- | ---: | ---: |
+| Token accuracy | **0,474** | 0,289 |
+| Exact match | **0,333** | 0,000 |
+| BPB narrativo | 2,777 | 2,790 |
+| BPB técnico | 3,371 | 3,386 |
+| Generación exact | 0,000 | 0,000 |
+| Salida típica | `>>>>>>>>` | `>>>>>>>>||||||||` |
+
+- El rollout **empeora** token accuracy y exact match.
+- Cambia la salida, pero sigue degenerando.
+- Entrenar sobre prefijos generados con etiquetas correctas no basta: el modelo aprende a corregir
+  después del error, no a evitarlo.
+- Para que el rollout ayude hace falta una **recompensa de secuencia**, no solo cross-entropy.
+
+## Aprendizaje incremental
+
+La idea de “agregar entrenamiento sin quitar lo anterior” es correcta, pero **no ocurre sola**:
+
+- el descenso de gradiente sobreescribe pesos;
+- sin replay, la tarea nueva domina;
+- con replay, se conserva gran parte de lo anterior;
+- con regularización (KL al modelo viejo), se conserva más;
+- con LoRA/adapters, se aíslan los cambios;
+- con módulos/expertos, se evita interferencia.
+
+En nuestros datos:
+
+| Método | Olvido |
+| --- | --- |
+| SFT puro | **alto** (BPB +0,22–0,25) |
+| SFT + replay | bajo (BPB +0,02–0,06) |
+| Rollout | no arregla el olvido ni la generación |
+
+Un aprendizaje incremental razonable sería:
+
+1. conservar un corpus de replay;
+2. entrenar la tarea nueva con ese replay;
+3. evaluar tareas viejas en cada paso;
+4. usar LoRA si el modelo crece;
+5. no reemplazar el modelo anterior sin comparar.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
