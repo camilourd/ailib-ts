@@ -177,27 +177,20 @@ Dataset estandarizado: **360 train / 81 validación** para BPE y Unigram, con lo
 
 20 épocas, solo se entrena la respuesta:
 
-| Modelo | Tokenizer | Token accuracy |
-| --- | --- | ---: |
-| Clásico 15M | BPE 2k | 0,502 |
-| Modern 15M | BPE 2k | 0,498 |
-| Modern 5,8M | BPE 2k | 0,372 |
-| Clásico 5,8M | Unigram 2k | 0,684 |
+| Modelo | Tokenizer | Test token acc | Test exact | OOD token acc | OOD exact |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Clásico 15M | BPE 2k | **0,520** | **0,333** | 0,510 | **0,333** |
+| Modern 15M | BPE 2k | 0,513 | **0,333** | 0,512 | **0,333** |
+| Modern 5,8M | BPE 2k | 0,399 | 0,111 | 0,410 | 0,000 |
+| Clásico 5,8M | Unigram 2k | 0,713 | 0,123 | **0,825** | 0,000 |
 
-5 épocas, con exact match:
-
-| Modelo | Token accuracy | Exact match |
-| --- | ---: | ---: |
-| Clásico 15M | 0,307 | 0,000 |
-| Modern 15M | 0,281 | 0,000 |
-| Modern 5,8M | 0,195 | 0,000 |
-| Clásico 5,8M Unigram | 0,075 | 0,000 |
-
-- **Ningún modelo acierta una respuesta completa** a 5 épocas.
-- A 20 épocas la token accuracy sube a ~0,5 en BPE, pero no se midió exact match.
-- El Unigram a 20 épocas parecía bueno (0,684), pero con el dataset estandarizado y 5 épocas
-  cae a 0,075: el resultado anterior estaba inflado por el dataset distinto.
-- Esto es un asistente **muy** limitado, no un chatbot.
+- **El exact match máximo es 0,333**: se acierta aproximadamente una de cada tres tareas, casi
+  seguramente la clasificación. Resumen y primera oración no salen exactos.
+- **Clásico y Modern 15M empatan** en test y OOD.
+- Modern 5,8M es peor.
+- Unigram tiene token accuracy alta pero **exact match bajo**: la métrica por token está inflada por
+  el tokenizer. En OOD acierta 0 respuestas completas.
+- No se midieron generaciones libres; el exact match es sobre la respuesta token a token.
 
 ## Estado de las 4 tareas siguientes
 
@@ -205,8 +198,8 @@ Dataset estandarizado: **360 train / 81 validación** para BPE y Unigram, con lo
 | --- | --- |
 | 1. Exact match y generaciones | exact match medido; generaciones pendientes |
 | 2. Estandarizar tokenizer/dataset | **hecho**: 360/81 iguales |
-| 3. Subir épocas si hay señal | 20 épocas medidas; exact match a 20 pendiente |
-| 4. Probar fuera de las tres tareas | pendiente |
+| 3. Subir épocas si hay señal | **hecho**: 20 épocas |
+| 4. Probar fuera de las tres tareas | **hecho**: Lazarillo OOD |
 
 ## Estado
 

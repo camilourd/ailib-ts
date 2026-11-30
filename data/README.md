@@ -80,6 +80,9 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-f18-bases.json`: F18 bases comunes para SFT.
 - `tokenizer-gpu-sft.json`: F18 SFT de los 4 finalistas.
 - `tokenizer-gpu-sft5.json`: F18 SFT 5 épocas con exact match.
+- `tokenizer-gpu-sft20.json`: F18 SFT 20 épocas con exact match.
+- `tokenizer-gpu-ood.json`: F18 evaluación fuera de dominio (Lazarillo).
+- `assistant-*-ood.json`: sets OOD.
 - `assistant-*.json`: datasets de instrucciones BPE/Unigram.
 - `f14-mixture-bpe-2k` (en `data/gpu/`): mezcla F14 con train completo.
 - `morphology-reference.json`: F10.0, 800 formas verbales finitas con tallo/sufijo/tiempo.

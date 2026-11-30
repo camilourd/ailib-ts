@@ -1,0 +1,34 @@
+[
+  {
+    "checkpoint": "data/gpu/sft20-modern15.pt",
+    "data": "data/assistant-bpe-ood.json",
+    "rows": 150,
+    "tokenAccuracy": 0.5118724559023067,
+    "exactMatch": 0.3333333333333333,
+    "tokens": 2948
+  },
+  {
+    "checkpoint": "data/gpu/sft20-classic15.pt",
+    "data": "data/assistant-bpe-ood.json",
+    "rows": 150,
+    "tokenAccuracy": 0.5101763907734057,
+    "exactMatch": 0.3333333333333333,
+    "tokens": 2948
+  },
+  {
+    "checkpoint": "data/gpu/sft20-modern58.pt",
+    "data": "data/assistant-bpe-ood.json",
+    "rows": 150,
+    "tokenAccuracy": 0.4097693351424695,
+    "exactMatch": 0.0,
+    "tokens": 2948
+  },
+  {
+    "checkpoint": "data/gpu/sft20-unigram58.pt",
+    "data": "data/assistant-unigram-ood.json",
+    "rows": 150,
+    "tokenAccuracy": 0.825437693099897,
+    "exactMatch": 0.0,
+    "tokens": 5826
+  }
+]

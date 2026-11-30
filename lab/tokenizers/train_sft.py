@@ -42,6 +42,7 @@ def main() -> None:
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--variant", choices=["classic", "modern"], default="modern")
     parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--batch-size", type=int, default=8)
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -63,12 +64,12 @@ def main() -> None:
         optimizer.zero_grad(set_to_none=True)
         total = 0.0
         count = 0
-        for inputs, labels in batch(train, 8, generator):
+        for inputs, labels in batch(train, args.batch_size, generator):
             inputs = inputs.to(device)
             labels = labels.to(device)
             logits = model(inputs)
             loss = F.cross_entropy(logits.view(-1, vocabulary), labels.view(-1), ignore_index=-100)
-            (loss / max(1, len(train) // 8)).backward()
+            (loss / max(1, len(train) // args.batch_size)).backward()
             total += loss.item()
             count += 1
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
