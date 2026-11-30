@@ -85,6 +85,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-generation.json`: F18 generación libre; todos colapsan a `>`.
 - `tokenizer-gpu-hybrid-assistant.json`: quinto finalista BPE híbrido en el asistente.
 - `tokenizer-gpu-grammar-assistant.json`: variante gramatical en el asistente.
+- `tokenizer-gpu-boundary-v2.json`: F19 borde del prompt con salto de línea.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

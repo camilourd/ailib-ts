@@ -242,6 +242,29 @@ Además del híbrido, probé clíticos, contracciones, signos `¿¡«»`, multip
 - En el asistente queda **igual o peor**: token accuracy 0,506, exact 0,333, OOD 0,333.
 - Generación gramatical: no medida; los otros cuatro ya colapsaban a `>`.
 
+## F19: borde del prompt
+
+Hipótesis: el prompt terminaba en `>` y el modelo copiaba ese carácter.
+
+Cambio:
+
+```text
+<|assistant|>
+<respuesta>
+```
+
+| Métrica | Antes | Con salto de línea |
+| --- | ---: | ---: |
+| SFT token accuracy | 0,520 | 0,521 |
+| SFT exact | 0,333 | 0,333 |
+| Generación exact | 0,000 | 0,000 |
+| Salida típica | `>>>>>>>>` | `- - - - - -` |
+
+- El salto de línea **cambia el colapso**, no lo elimina.
+- Pasa de copiar `>` a repetir `-`.
+- Confirma que el borde del prompt influye, pero **no es la causa principal**.
+- El fallo está en la generación/SFT, no solo en el template.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
