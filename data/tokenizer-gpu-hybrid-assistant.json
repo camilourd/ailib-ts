@@ -1,0 +1,158 @@
+{
+  "base": {
+    "name": "f18-mixture-bpe-hybrid",
+    "seed": 1,
+    "arch": "transformer",
+    "variant": "classic",
+    "learningRate": 0.0003,
+    "schedule": "none",
+    "weightDecay": 0.0,
+    "dropout": 0.0,
+    "layerScale": false,
+    "tieEmbedding": false,
+    "moeExperts": 0,
+    "moeTopK": 1,
+    "moeRandom": false,
+    "moeBalance": 0.0,
+    "batchSize": 2,
+    "gradAccum": 4,
+    "activationCheckpoint": true,
+    "startStep": 0,
+    "resumedFrom": null,
+    "blocks": 8,
+    "hidden": 1536,
+    "vocabulary": 2105,
+    "parameters": 15815225,
+    "peakMemoryMB": 330.314453125,
+    "seconds": 47.007845401763916,
+    "tokensPerSecond": 4356.719569885139,
+    "bpb_test": 2.7014575227144797,
+    "bpb_external": 2.690515296040566,
+    "moeUsage": [],
+    "domainBpb": {
+      "narrativo": 2.7014575227144797,
+      "tecnico": 3.3526304348551252,
+      "codigo": 2.0545390853396133
+    },
+    "domainMoeUsage": {
+      "narrativo": [],
+      "tecnico": [],
+      "codigo": []
+    },
+    "device": "cuda"
+  },
+  "sft": {
+    "checkpoint": "data/gpu/ckpt-classic15-hybrid.pt",
+    "data": "assistant-bpe-hybrid",
+    "steps": 20,
+    "params": 15815225,
+    "tokenAccuracy": 0.5135834411384217,
+    "exactMatch": 0.3333333333333333,
+    "validationTokens": 1546
+  },
+  "ood": {
+    "checkpoint": "data/gpu/sft20-hybrid.pt",
+    "data": "data/assistant-bpe-hybrid-ood.json",
+    "rows": 150,
+    "tokenAccuracy": 0.4993197278911565,
+    "exactMatch": 0.3333333333333333,
+    "tokens": 2940
+  },
+  "generation": {
+    "checkpoint": "data/gpu/sft20-hybrid.pt",
+    "rows": 15,
+    "exact": 0.0,
+    "examples": [
+      {
+        "promptTokens": 83,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 86,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-Harto vive la sarna -respondiÃ³ Pedro-; y si es, s",
+        "exact": false
+      },
+      {
+        "promptTokens": 93,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 85,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "De pesar de la\r\nmuerte de tan buena mujer muriÃ³ su",
+        "exact": false
+      },
+      {
+        "promptTokens": 92,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 79,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 82,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "CreciÃ³ la niÃ±a con tanta belleza, que nos hacÃ­a ac",
+        "exact": false
+      },
+      {
+        "promptTokens": 89,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "Y asÃ­ fue, que, cuando llegÃ³ a edad de\r\ncatorce a ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      },
+      {
+        "promptTokens": 78,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 81,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "-AsÃ­ es la verdad -dijo don Quijote-, y proseguid ",
+        "exact": false
+      },
+      {
+        "promptTokens": 88,
+        "generated": ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+        "reference": "narrativo",
+        "exact": false
+      }
+    ]
+  }
+}

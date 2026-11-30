@@ -210,6 +210,22 @@ Dataset estandarizado: **360 train / 81 validación** para BPE y Unigram, con lo
 - Posibles causas: SFT pequeño, formato con `<|assistant|>` que termina en `>`, y ausencia de
   entrenamiento con rollouts/generación.
 
+## Quinto finalista: BPE + pref/suf + preposiciones
+
+| Etapa | BPE 2k | BPE híbrido |
+| --- | ---: | ---: |
+| Base BPB test | 2,722 | **2,701** |
+| Base BPB validación | 2,714 | **2,691** |
+| SFT token accuracy | 0,520 | 0,514 |
+| SFT exact match | **0,333** | **0,333** |
+| OOD exact match | **0,333** | **0,333** |
+| Generación exact | 0,000 | 0,000 |
+
+- El híbrido mejora el BPB de la base por ~0,02.
+- En el asistente **no mejora**: token accuracy baja un poco, exact match y OOD quedan igual.
+- La generación sigue colapsando a `>`.
+- Conclusión: la morfología ayuda marginalmente al LM, **no al asistente**.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

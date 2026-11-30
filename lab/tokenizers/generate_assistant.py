@@ -27,7 +27,7 @@ def normalize(text: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--tokenizer", choices=["bpe", "unigram"], required=True)
+    parser.add_argument("--tokenizer", choices=["bpe", "unigram", "hybrid"], required=True)
     parser.add_argument("--data", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--limit", type=int, default=15)
@@ -49,7 +49,8 @@ def main() -> None:
     ).to(device)
     model.load_state_dict(checkpoint["model"])
     model.eval()
-    tokenizer = load_vocab(args.tokenizer)
+    vocab_name = "bpe-hybrid" if args.tokenizer == "hybrid" else args.tokenizer
+    tokenizer = load_vocab(vocab_name)
     rows = json.loads(Path(args.data).read_text(encoding="utf-8"))["rows"][: args.limit]
     results = []
     exact = 0
