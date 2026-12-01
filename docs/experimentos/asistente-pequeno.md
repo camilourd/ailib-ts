@@ -544,6 +544,19 @@ Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 - No es presupuesto de épocas: es el dataset/objetivo.
 - 500 ejemplos no alcanzan para generalizar la copia.
 
+## F31: 5.000 ejemplos de una palabra
+
+15M, batch 32, 2 épocas:
+
+| Métrica | Valor |
+| --- | ---: |
+| Token accuracy | 0,010 |
+| Exact match | 0,010 |
+
+- 2 épocas no alcanzan ni para empezar.
+- La corrida de 10 épocas no terminó por tiempo.
+- No se puede concluir si la variedad rompe la meseta de 0,57.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
