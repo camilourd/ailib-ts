@@ -624,6 +624,19 @@ Base 15M congelada, solo se entrena el head, 10 épocas, 5k ejemplos.
 - El head aprende la pérdida, pero la compuerta/base congelada no generaliza.
 - Hace falta entrenar base + head juntos o un encoder separado.
 
+## F36: copy head con base entrenada
+
+| Configuración | Primera palabra |
+| --- | ---: |
+| SFT normal | **0,578** |
+| Copy head congelado, 10 épocas | 0,280 |
+| Copy head + base, 20 épocas | 0,292 |
+
+- Entrenar base + head **casi no mejora** al head congelado.
+- Sigue muy por debajo del SFT normal.
+- La pérdida baja a 0,52, pero la copia libre no.
+- El pointer/copy así implementado **no resuelve** la copia.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

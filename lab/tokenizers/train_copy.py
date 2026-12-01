@@ -60,6 +60,7 @@ def main() -> None:
     parser.add_argument("--hidden", type=int, default=1536)
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
+    parser.add_argument("--train-base", action="store_true")
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -72,10 +73,13 @@ def main() -> None:
         activation_checkpoint=False,
     ).to(device)
     base.load_state_dict(checkpoint["model"])
-    for parameter in base.parameters():
-        parameter.requires_grad_(False)
-    base.eval()
+    if not args.train_base:
+        for parameter in base.parameters():
+            parameter.requires_grad_(False)
+        base.eval()
     model = CopyLM(base).to(device)
+    if args.train_base:
+        model.train()
     train = load_rows(f"data/{args.data}-train.json")
     validation = load_rows(f"data/{args.data}-validation.json")
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
