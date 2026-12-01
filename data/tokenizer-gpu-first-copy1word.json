@@ -1,0 +1,19 @@
+{
+  "checkpoint": "data/gpu/sft30-copy1word5k.pt",
+  "data": "data/assistant-bpe-copy1word-validation.json",
+  "rows": 500,
+  "tokenAccuracy": 0.578,
+  "exactMatch": 0.578,
+  "firstTokenAccuracy": 0.578,
+  "tokens": 500,
+  "byTask": {
+    "copia_1": {
+      "correct": 289,
+      "tokens": 500,
+      "exact": 289,
+      "rows": 500,
+      "tokenAccuracy": 0.578,
+      "exactMatch": 0.578
+    }
+  }
+}

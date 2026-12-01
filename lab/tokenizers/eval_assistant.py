@@ -36,6 +36,7 @@ def main() -> None:
     correct = 0
     tokens = 0
     exact = 0
+    first_correct = 0
     by_task = {}
     with torch.no_grad():
         for row in rows:
@@ -51,6 +52,8 @@ def main() -> None:
             correct += row_correct
             tokens += row_tokens
             exact += row_exact
+            if len(targets) > 0:
+                first_correct += int(predictions[0] == targets[0])
             task = row.get("task", "sin_tarea")
             entry = by_task.setdefault(task, {"correct": 0, "tokens": 0, "exact": 0, "rows": 0})
             entry["correct"] += row_correct
@@ -66,6 +69,7 @@ def main() -> None:
         "rows": len(rows),
         "tokenAccuracy": correct / max(1, tokens),
         "exactMatch": exact / max(1, len(rows)),
+        "firstTokenAccuracy": first_correct / max(1, len(rows)),
         "tokens": tokens,
         "byTask": by_task,
     }

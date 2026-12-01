@@ -587,6 +587,23 @@ Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 - La copia de una palabra se estanca alrededor de **0,57–0,58**.
 - No es falta de datos ni de épocas: es el **objetivo/tarea**.
 
+## F34: ¿falla la palabra o el cierre?
+
+El dataset de copia de una palabra tiene **un solo token** por respuesta, sin token de fin.
+
+| Métrica | Valor |
+| --- | ---: |
+| Exact | 0,578 |
+| Primera palabra | **0,578** |
+| Token accuracy | 0,578 |
+
+- No es el cierre: acierta la palabra el 57,8%.
+- El modelo **no copia** el 42,2% de las palabras.
+- La meseta es real.
+
+Esto descarta el “solo falla el token de fin”. El problema es el **mecanismo de copia**:
+un decoder causal no tiene un puntero explícito al pasaje.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
