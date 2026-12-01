@@ -39,17 +39,8 @@ const tokenizer = new LosslessByteTokenizer(tokens.length);
 for (const token of tokens) tokenizer.add(token);
 
 function find(haystack: number[], needle: number[]): number {
-    for (let start = 0; start + needle.length <= haystack.length; start++) {
-        let match = true;
-        for (let offset = 0; offset < needle.length; offset++) {
-            if (haystack[start + offset] !== needle[offset]) {
-                match = false;
-                break;
-            }
-        }
-        if (match) return start;
-    }
-    return -1;
+    const starts = Array.from({ length: Math.max(0, haystack.length - needle.length + 1) }, (_, index) => index);
+    return starts.find((start) => needle.every((token, offset) => haystack[start + offset] === token)) ?? -1;
 }
 
 function build(text: string, domain: string, limit: number) {
@@ -58,25 +49,26 @@ function build(text: string, domain: string, limit: number) {
     for (let index = 0; index + 1 < values.length && rows.length < limit; index++) {
         const passage = `${values[index]} ${values[index + 1]}`;
         const words = (values[index] as string).split(/\s+/).filter((word) => /^[\p{L}\p{N}]+$/u.test(word)).slice(0, 5);
-        for (let length = 1; length <= Math.min(5, words.length); length++) {
-            const phrase = words.slice(0, length).join(" ");
+        const candidates = Array.from({ length: Math.min(5, words.length) }, (_, offset) => {
+            const phrase = words.slice(0, offset + 1).join(" ");
             const question = `Copia exactamente este fragmento: «${phrase}»`;
             const questionIds = tokenizer.encode(`${question}\n`);
             const passageIds = tokenizer.encode(passage);
             const phraseIds = tokenizer.encode(phrase);
-            const offset = find(passageIds, phraseIds);
-            if (offset < 0) continue;
-            rows.push({
-                input: [...questionIds, ...passageIds],
-                passageStart: questionIds.length,
-                start: questionIds.length + offset,
-                end: questionIds.length + offset + phraseIds.length,
-                answer: phrase,
-            });
-            if (rows.length >= limit) break;
-        }
+            const position = find(passageIds, phraseIds);
+            return position < 0
+                ? null
+                : {
+                    input: [...questionIds, ...passageIds],
+                    passageStart: questionIds.length,
+                    start: questionIds.length + position,
+                    end: questionIds.length + position + phraseIds.length,
+                    answer: phrase,
+                };
+        }).filter((row): row is NonNullable<typeof row> => row !== null);
+        rows.push(...candidates);
     }
-    return rows;
+    return rows.slice(0, limit);
 }
 
 const train = [];
