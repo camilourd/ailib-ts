@@ -557,6 +557,22 @@ Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 - La corrida de 10 épocas no terminó por tiempo.
 - No se puede concluir si la variedad rompe la meseta de 0,57.
 
+## F32: 5k a 10 épocas
+
+15M, 5.000 ejemplos, batch 64, sin replay:
+
+| Épocas | Exact |
+| ---: | ---: |
+| 2 | 0,010 |
+| 10 | 0,196 |
+| 500 ejemplos, 100 épocas | 0,570 |
+
+- El 5k **mejora con épocas**, pero 10 todavía está lejos.
+- No se puede comparar 5k/10 con 500/100: el segundo vio 50.000 ejemplos, el primero 50.000
+  también, pero con más variedad.
+- El 5k está **subentrenado**, no agotado.
+- Siguiente: 30 épocas.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

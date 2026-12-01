@@ -1,0 +1,9 @@
+{
+  "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+  "data": "assistant-bpe-copy1word",
+  "steps": 10,
+  "params": 15771392,
+  "tokenAccuracy": 0.196,
+  "exactMatch": 0.196,
+  "validationTokens": 500
+}
