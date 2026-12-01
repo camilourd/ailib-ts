@@ -275,11 +275,14 @@ class TransformerLM(nn.Module):
         self.output = None if tie_embedding else nn.Linear(model, vocabulary)
         self.position = position
 
-    def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+    def features(self, tokens: torch.Tensor) -> torch.Tensor:
         x = self.embedding(tokens)
         for block in self.blocks:
             x = checkpoint(block, x, use_reentrant=False) if self.activation_checkpoint else block(x)
-        x = self.norm(x)
+        return self.norm(x)
+
+    def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+        x = self.features(tokens)
         return F.linear(x, self.embedding.weight) if self.output is None else self.output(x)
 
     def grow_depth(self, count: int, zero_init: bool = True) -> None:

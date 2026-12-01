@@ -104,6 +104,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-copy1word5k-10.json`: F32 copia 5k, 10 épocas.
 - `tokenizer-gpu-copy1word5k-30.json`: F33 copia 5k, 30 épocas.
 - `tokenizer-gpu-first-copy1word.json`: F34 primera palabra vs exact.
+- `tokenizer-gpu-copy-head.json`: F35 pointer/copy head.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

@@ -604,6 +604,26 @@ El dataset de copia de una palabra tiene **un solo token** por respuesta, sin to
 Esto descarta el “solo falla el token de fin”. El problema es el **mecanismo de copia**:
 un decoder causal no tiene un puntero explícito al pasaje.
 
+## F35: pointer/copy head
+
+Añadí un head que mezcla:
+
+- distribución del vocabulario;
+- copia de tokens anteriores del input;
+- compuerta aprendida.
+
+Base 15M congelada, solo se entrena el head, 10 épocas, 5k ejemplos.
+
+| Métrica | Valor |
+| --- | ---: |
+| Loss final | 0,785 |
+| Primera palabra | **0,280** |
+
+- El head **no mejora** el SFT normal (0,578).
+- Incluso con copia explícita, la primera palabra baja a 0,28.
+- El head aprende la pérdida, pero la compuerta/base congelada no generaliza.
+- Hace falta entrenar base + head juntos o un encoder separado.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
