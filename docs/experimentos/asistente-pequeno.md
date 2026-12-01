@@ -637,6 +637,21 @@ Base 15M congelada, solo se entrena el head, 10 épocas, 5k ejemplos.
 - La pérdida baja a 0,52, pero la copia libre no.
 - El pointer/copy así implementado **no resuelve** la copia.
 
+## F37: cabeza de inicio/fin
+
+Input: pregunta + pasaje. Salida: índice de inicio y fin del span.
+
+Base 15M congelada, solo cabeza, 10 épocas:
+
+| Métrica | Valor |
+| --- | ---: |
+| Exact span | **0,055** |
+| Loss final | 6,66 |
+
+- El span no se aprende con una cabeza lineal sobre la base congelada.
+- 5,5% es peor que el 57,8% del SFT generativo.
+- La base no fue entrenada para localizar spans; congelarla no basta.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
