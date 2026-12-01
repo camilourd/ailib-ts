@@ -573,6 +573,20 @@ Se generaron 5.000 ejemplos de copia de 1–5 palabras.
 - El 5k está **subentrenado**, no agotado.
 - Siguiente: 30 épocas.
 
+## F33: 5k a 30 épocas
+
+| Dataset | Épocas | Exact |
+| --- | ---: | ---: |
+| 5.000 | 2 | 0,010 |
+| 5.000 | 10 | 0,196 |
+| 5.000 | 30 | **0,578** |
+| 500 | 100 | 0,570 |
+
+- El 5k con 30 épocas apenas supera el 500/100: **0,578 vs 0,570**.
+- Más datos y más épocas **empatan** en la misma meseta.
+- La copia de una palabra se estanca alrededor de **0,57–0,58**.
+- No es falta de datos ni de épocas: es el **objetivo/tarea**.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
