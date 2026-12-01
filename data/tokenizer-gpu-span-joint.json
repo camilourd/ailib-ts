@@ -1,0 +1,7 @@
+{
+  "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+  "steps": 20,
+  "rows": 346,
+  "exactSpan": 0.6820809248554913,
+  "params": 15772162
+}

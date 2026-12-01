@@ -652,6 +652,19 @@ Base 15M congelada, solo cabeza, 10 épocas:
 - 5,5% es peor que el 57,8% del SFT generativo.
 - La base no fue entrenada para localizar spans; congelarla no basta.
 
+## F38: span con base entrenada
+
+| Configuración | Exact span |
+| --- | ---: |
+| Span head congelado, 10 épocas | 0,055 |
+| SFT generativo | 0,578 |
+| **Span + base, 20 épocas** | **0,682** |
+
+- El span **sí funciona** cuando se entrena la base.
+- Supera al SFT generativo: 0,682 vs 0,578.
+- La base necesita aprender la alineación pregunta-pasaje.
+- 30 épocas en curso.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
