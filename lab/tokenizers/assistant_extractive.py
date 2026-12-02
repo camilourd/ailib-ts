@@ -179,7 +179,8 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = Tokenizer()
     if args.task == "clasificar":
-        answer = classify_text(args.text, device)
+        base, classifier = load_classifier(device)
+        answer = classify_linear(base, classifier, tokenizer, args.text, device)
         print(json.dumps({"task": "clasificar", "answer": answer}, ensure_ascii=False))
     elif args.task == "copiar":
         model = load_span(device)

@@ -765,6 +765,33 @@ Aceptación:
 - El clasificador del modelo falla por diferencias de tokenizer/features.
 - **No está listo como asistente de usuario.**
 
+## F45: tokenizer arreglado y aceptación real
+
+Se corrigió el tokenizer Python:
+
+- merges exportados como **bytes**, no como IDs;
+- encode byte a byte idéntico a TypeScript;
+- vocabulario alineado al modelo.
+
+El clasificador ahora acierta los ejemplos del CLI:
+
+| Texto | Salida |
+| --- | --- |
+| Narrativo | `narrativo` |
+| Técnico | `tecnico` |
+| Código | `codigo` |
+
+Pero la aceptación sobre el corpus técnico sigue fallando:
+
+| Dominio | Clasificación | Copia | Resumen |
+| --- | ---: | ---: | ---: |
+| Narrativo | 1,000 | 0,912 | 1,000 |
+| Técnico | **0,000** | 0,920 | 1,000 |
+| Código | 0,880 | 0,890 | 1,000 |
+
+Los pasajes técnicos de validación son documentación con Markdown y código; el clasificador los
+etiqueta como narrativos. El clasificador no cubre esa distribución.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
