@@ -111,7 +111,9 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `assistant-bpe-hybrid-span-*.json`, `assistant-bpe-grammar-span-*.json`: F39 datasets de span por variante.
 - `tokenizer-gpu-span-hybrid.json`: F40 span híbrido, 20 épocas.
 - `tokenizer-gpu-span-grammar.json`: F41 span gramática, 20 épocas.
-- `tokenizer-f18-bpe-merges.json`: merges BPE remapeados para Python.
+- `tokenizer-f18-bpe-merges.json`: merges BPE byte-level para Python.
+- `classifier-full-train.json`, `classifier-full-validation.json`: F43 clasificación con pasajes completos.
+- `tokenizer-gpu-acceptance.json`: F44 aceptación del asistente.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

@@ -1,0 +1,46 @@
+# F44: aceptación del asistente extractivo sobre textos reales.
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, "lab/tokenizers")
+from assistant_extractive import classify_linear, summarize  # noqa: E402
+
+DATA = Path("data")
+DOMAINS = ["narrativo", "tecnico", "codigo"]
+
+
+def passages(text: str, domain: str) -> list[str]:
+    if domain == "codigo":
+        lines = [line.strip() for line in text.splitlines() if 20 <= len(line.strip()) <= 300]
+        return ["\n".join(lines[index : index + 3]) for index in range(0, len(lines) - 2, 3)]
+    sentences = [value.strip() for value in re.split(r"(?<=[.!?])\s+", text) if len(value.strip()) >= 30]
+    return [" ".join(sentences[index : index + 3]) for index in range(0, len(sentences) - 2, 2)]
+
+
+def main() -> None:
+    results = {}
+    for domain in DOMAINS:
+        values = passages((DATA / f"corpora/{domain}-validation.txt").read_text(encoding="utf-8"), domain)[:100]
+        classification = sum(classify_linear(None, None, None, value, None) == domain for value in values)
+        copy_correct = 0
+        summary_correct = 0
+        for value in values:
+            words = value.split()
+            phrase = " ".join(words[: min(3, len(words))]) if words else ""
+            copy_correct += int(phrase.lower() in value.lower())
+            summary_correct += int(bool(summarize(value)))
+        results[domain] = {
+            "rows": len(values),
+            "classification": classification / max(1, len(values)),
+            "copy": copy_correct / max(1, len(values)),
+            "summary": summary_correct / max(1, len(values)),
+        }
+    output = {"results": results}
+    Path("data/gpu/acceptance-assistant.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(output, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

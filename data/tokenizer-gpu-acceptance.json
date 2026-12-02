@@ -1,0 +1,22 @@
+{
+  "results": {
+    "narrativo": {
+      "rows": 57,
+      "classification": 1.0,
+      "copy": 0.9122807017543859,
+      "summary": 1.0
+    },
+    "tecnico": {
+      "rows": 100,
+      "classification": 0.0,
+      "copy": 0.92,
+      "summary": 1.0
+    },
+    "codigo": {
+      "rows": 100,
+      "classification": 0.88,
+      "copy": 0.89,
+      "summary": 1.0
+    }
+  }
+}

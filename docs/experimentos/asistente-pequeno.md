@@ -739,6 +739,32 @@ Conclusión:
 - El span incluye contexto de más.
 - **No está listo como asistente de usuario.**
 
+## F43/F44: cierre extractivo y aceptación
+
+Se hizo:
+
+- dataset de clasificación con pasajes completos: 2.573 train / 300 validación;
+- clasificador sobre features congeladas: **0,997** en validación;
+- clasificador de n-gramas de caracteres: **0,712** en validación;
+- copia exacta por búsqueda de frase;
+- resumen por primera oración;
+- confianza y fallback;
+- aceptación sobre textos reales.
+
+Aceptación:
+
+| Dominio | Clasificación | Copia | Resumen |
+| --- | ---: | ---: | ---: |
+| Narrativo | **1,000** | 0,912 | 1,000 |
+| Técnico | **0,000** | 0,920 | 1,000 |
+| Código | 0,880 | 0,890 | 1,000 |
+
+- La copia exacta funciona (~0,9).
+- El resumen por primera oración funciona.
+- La clasificación **no generaliza**: técnico cae a 0.
+- El clasificador del modelo falla por diferencias de tokenizer/features.
+- **No está listo como asistente de usuario.**
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

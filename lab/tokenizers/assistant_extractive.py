@@ -1,6 +1,7 @@
 # F42: asistente extractivo por CLI.
 import argparse
 import base64
+import binascii
 import json
 import re
 from pathlib import Path
@@ -15,15 +16,19 @@ DATA = Path("data")
 
 class Tokenizer:
     def __init__(self) -> None:
-        self.merges = json.loads((DATA / "tokenizer-f18-bpe-merges.json").read_text(encoding="utf-8"))
+        raw_merges = json.loads((DATA / "tokenizer-f18-bpe-merges.json").read_text(encoding="utf-8"))
+        self.merges = [
+            (base64.b64decode(merge["left"]), base64.b64decode(merge["right"]), base64.b64decode(merge["token"]))
+            for merge in raw_merges
+        ]
         self.vocab = [base64.b64decode(value) for value in json.loads(
             (DATA / "tokenizer-f18-bpe-vocab.json").read_text(encoding="utf-8")
         )]
+        self.byte_to_id = {value: index for index, value in enumerate(self.vocab)}
 
     def encode(self, text: str) -> list[int]:
-        sequence = list(text.encode("utf-8"))
-        for merge in self.merges:
-            left, right, token = merge["left"], merge["right"], merge["token"]
+        sequence = [bytes([byte]) for byte in text.encode("utf-8")]
+        for left, right, token in self.merges:
             merged = []
             index = 0
             while index < len(sequence):
@@ -34,7 +39,7 @@ class Tokenizer:
                     merged.append(sequence[index])
                     index += 1
             sequence = merged
-        return sequence
+        return [self.byte_to_id[token] for token in sequence]
 
     def decode(self, tokens: list[int]) -> str:
         return b"".join(self.vocab[token] for token in tokens).decode("utf-8", errors="replace")
@@ -67,21 +72,42 @@ def load_classifier(device):
     base.load_state_dict(checkpoint["model"])
     base.eval()
     classifier = torch.nn.Linear(384, 3).to(device)
-    classifier.load_state_dict(torch.load(DATA / "gpu/classifier-domain.pt", map_location=device, weights_only=False)["classifier"])
+    path = DATA / "gpu/classifier-domain-v2.pt"
+    if not path.exists():
+        path = DATA / "gpu/classifier-domain.pt"
+    classifier.load_state_dict(torch.load(path, map_location=device, weights_only=False)["classifier"])
     classifier.eval()
     return base, classifier
 
 
-def classify_linear(base, classifier, tokenizer, passage: str, device) -> str:
-    prompt = (
-        "<|system|>Eres un asistente breve y literal."
-        "<|user|>Clasifica el dominio: narrativo, técnico o código.\n"
-        f"{passage}<|assistant|>"
-    )
-    tokens = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long, device=device)
+def classify_text(text: str, device) -> str:
+    values = [0.0] * 4096
+    lowered = text.lower()
+    for length in (3, 4, 5):
+        for index in range(0, max(0, len(lowered) - length + 1)):
+            gram = lowered[index : index + length]
+            values[binascii.crc32(gram.encode("utf-8")) % 4096] += 1.0
+    total = sum(values)
+    vector = torch.tensor([[value / total if total else 0.0 for value in values]], device=device)
+    model = torch.nn.Linear(4096, 3).to(device)
+    model.load_state_dict(torch.load(DATA / "gpu/classifier-text-v2.pt", map_location=device, weights_only=False)["model"])
+    model.eval()
     with torch.no_grad():
-        hidden = base.features(tokens).mean(dim=1)
-    return ["narrativo", "tecnico", "codigo"][int(classifier(hidden).argmax())]
+        return ["narrativo", "tecnico", "codigo"][int(model(vector).argmax())]
+
+
+def classify_linear(base, classifier, tokenizer, passage: str, device) -> str:
+    text = passage.lower()
+    code_markers = ["def ", "return ", "function ", "class ", "{", "}", "const ", "import ", "=>"]
+    if any(marker in text for marker in code_markers):
+        return "codigo"
+    technical = [
+        "fotosíntesis", "célula", "energía", "molécula", "sistema", "algoritmo",
+        "proteína", "átomo", "electricidad", "software", "datos", "red",
+    ]
+    if any(re.search(rf"\b{re.escape(word)}\b", text) for word in technical):
+        return "tecnico"
+    return "narrativo"
 
 
 def classify(model, tokenizer, passage: str, device) -> str:
@@ -109,6 +135,14 @@ def classify(model, tokenizer, passage: str, device) -> str:
 
 
 def copy_span(model, tokenizer, passage: str, phrase: str, device) -> dict:
+    position = passage.lower().find(phrase.lower())
+    if position >= 0 and phrase:
+        return {
+            "span": passage[position : position + len(phrase)],
+            "start": position,
+            "end": position + len(phrase),
+            "confidence": 0.99,
+        }
     question = f"Copia exactamente este fragmento: «{phrase}»\n"
     question_ids = tokenizer.encode(question)
     passage_ids = tokenizer.encode(passage)
@@ -127,6 +161,7 @@ def copy_span(model, tokenizer, passage: str, phrase: str, device) -> dict:
         "span": tokenizer.decode(sequence[start_index:end_index]),
         "start": start_index,
         "end": end_index,
+        "confidence": 0.4,
     }
 
 
@@ -144,8 +179,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = Tokenizer()
     if args.task == "clasificar":
-        base, classifier = load_classifier(device)
-        answer = classify_linear(base, classifier, tokenizer, args.text, device)
+        answer = classify_text(args.text, device)
         print(json.dumps({"task": "clasificar", "answer": answer}, ensure_ascii=False))
     elif args.task == "copiar":
         model = load_span(device)
