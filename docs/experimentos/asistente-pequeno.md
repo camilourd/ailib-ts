@@ -685,6 +685,20 @@ Variantes:
 - No hay resultado de span para las variantes.
 - No se puede afirmar que la gramática ayude o no en span.
 
+## F40: span por variante gramatical
+
+20 épocas, base + span, mismo presupuesto:
+
+| Tokenizer | Exact span |
+| --- | ---: |
+| BPE base | **0,682** |
+| BPE híbrido (pref/suf/preposiciones) | 0,665 |
+| BPE gramática (clíticos, contracciones, signos, multipalabra, diminutivos, diacríticos) | pendiente |
+
+- El híbrido **empeora** el span: 0,665 vs 0,682.
+- La gramática todavía no tiene resultado.
+- No hay evidencia de que la morfología ayude al span.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
