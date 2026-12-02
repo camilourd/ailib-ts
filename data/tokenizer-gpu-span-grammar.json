@@ -1,0 +1,7 @@
+{
+  "checkpoint": "data/gpu/ckpt-classic15-grammar.pt",
+  "steps": 20,
+  "rows": 348,
+  "exactSpan": 0.603448275862069,
+  "params": 15797539
+}

@@ -699,6 +699,19 @@ Variantes:
 - La gramática todavía no tiene resultado.
 - No hay evidencia de que la morfología ayude al span.
 
+## F41: cierre de variantes en span
+
+| Tokenizer | Exact span |
+| --- | ---: |
+| BPE base | **0,682** |
+| BPE híbrido | 0,665 |
+| BPE gramática | 0,603 |
+
+- La gramática **empeora** el span: 0,603.
+- El híbrido también empeora: 0,665.
+- **BPE base gana**.
+- La morfología no ayuda a localizar el span.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
