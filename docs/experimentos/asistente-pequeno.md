@@ -665,6 +665,26 @@ Base 15M congelada, solo cabeza, 10 épocas:
 - La base necesita aprender la alineación pregunta-pasaje.
 - 30 épocas en curso.
 
+## F39: span con variantes gramaticales
+
+Se generaron datasets de span para:
+
+- BPE base: 1.226 train / 346 validación;
+- BPE híbrido (pref/suf/preposiciones): 1.264 / 355;
+- BPE gramática (clíticos, contracciones, signos, multipalabra, diminutivos, diacríticos): 1.247 / 348.
+
+Base BPE:
+
+| Modelo | Exact span |
+| --- | ---: |
+| BPE + span, 20 épocas | **0,682** |
+
+Variantes:
+
+- Híbrido 10 épocas y gramática 10 épocas **no terminaron** por tiempo.
+- No hay resultado de span para las variantes.
+- No se puede afirmar que la gramática ayude o no en span.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

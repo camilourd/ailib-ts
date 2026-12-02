@@ -108,6 +108,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-copy-joint.json`: F36 copy head + base entrenada.
 - `tokenizer-gpu-span.json`: F37 cabeza de inicio/fin.
 - `tokenizer-gpu-span-joint.json`: F38 span + base entrenada, 20 épocas.
+- `assistant-bpe-hybrid-span-*.json`, `assistant-bpe-grammar-span-*.json`: F39 datasets de span por variante.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

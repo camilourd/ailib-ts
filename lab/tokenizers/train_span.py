@@ -45,6 +45,7 @@ def main() -> None:
     parser.add_argument("--hidden", type=int, default=1536)
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
+    parser.add_argument("--data", default="assistant-bpe-span")
     parser.add_argument("--train-base", action="store_true")
     args = parser.parse_args()
 
@@ -65,8 +66,8 @@ def main() -> None:
     model = SpanHead(base).to(device)
     if args.train_base:
         model.train()
-    train = load_rows("data/assistant-bpe-span-train.json")
-    validation = load_rows("data/assistant-bpe-span-validation.json")
+    train = load_rows(f"data/{args.data}-train.json")
+    validation = load_rows(f"data/{args.data}-validation.json")
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     generator = torch.Generator().manual_seed(1)
     for step in range(args.steps):
