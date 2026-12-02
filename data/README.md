@@ -113,7 +113,9 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-span-grammar.json`: F41 span gramática, 20 épocas.
 - `tokenizer-f18-bpe-merges.json`: merges BPE byte-level para Python.
 - `classifier-full-train.json`, `classifier-full-validation.json`: F43 clasificación con pasajes completos.
-- `tokenizer-gpu-acceptance.json`: F44 aceptación del asistente.
+- `tokenizer-gpu-acceptance.json`: F44/F45 aceptación del asistente.
+- `tokenizer-gpu-real-classifiers.json`: F46 clasificadores reales por variante.
+- `classifier-real-*-train.json`, `classifier-real-*-validation.json`: F46 datasets.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

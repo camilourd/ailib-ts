@@ -792,6 +792,33 @@ Pero la aceptación sobre el corpus técnico sigue fallando:
 Los pasajes técnicos de validación son documentación con Markdown y código; el clasificador los
 etiqueta como narrativos. El clasificador no cubre esa distribución.
 
+## F46: clasificador real por variante
+
+Datos reales: docs Markdown, código TS y narrativa. 2.192 train / 226 validación.
+
+| Tokenizer | Accuracy | Narrativo | Técnico | Código |
+| --- | ---: | ---: | ---: | ---: |
+| BPE base | 0,996 | 1,000 | 0,986 | 1,000 |
+| BPE híbrido | **1,000** | 1,000 | 1,000 | 1,000 |
+| BPE gramática | **1,000** | 1,000 | 1,000 | 1,000 |
+
+- Las tres variantes generalizan en la validación real.
+- Híbrido y gramática empatan en 1,0.
+- BPE base queda en 0,996.
+
+Aceptación sobre `tecnico-validation`:
+
+| Dominio | Clasificación | Copia | Resumen |
+| --- | ---: | ---: | ---: |
+| Narrativo | 1,000 | 0,912 | 1,000 |
+| Técnico | **0,043** | 0,914 | 1,000 |
+| Código | 1,000 | 0,660 | 1,000 |
+
+- El clasificador valida 1,0 en docs, pero **no transfiere** al corpus técnico de aceptación.
+- La distribución de `tecnico-validation` no es la de `docs`.
+- Copia y resumen siguen funcionando.
+- **El asistente no está listo para texto técnico libre.**
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

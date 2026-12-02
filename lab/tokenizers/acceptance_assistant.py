@@ -14,9 +14,10 @@ DOMAINS = ["narrativo", "tecnico", "codigo"]
 
 
 def passages(text: str, domain: str) -> list[str]:
-    if domain == "codigo":
-        lines = [line.strip() for line in text.splitlines() if 20 <= len(line.strip()) <= 300]
-        return ["\n".join(lines[index : index + 3]) for index in range(0, len(lines) - 2, 3)]
+    if domain in ("codigo", "tecnico"):
+        size = 10 if domain == "codigo" else 8
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        return ["\n".join(lines[index : index + size]) for index in range(0, len(lines) - size + 1, size)]
     sentences = [value.strip() for value in re.split(r"(?<=[.!?])\s+", text) if len(value.strip()) >= 30]
     return [" ".join(sentences[index : index + 3]) for index in range(0, len(sentences) - 2, 2)]
 

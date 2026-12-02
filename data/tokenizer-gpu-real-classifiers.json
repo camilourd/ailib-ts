@@ -1,0 +1,32 @@
+{
+  "bpe": {
+    "data": "bpe",
+    "checkpoint": "data/gpu/ckpt-classic15-f18.pt",
+    "accuracy": 0.9955752491950989,
+    "narrativo": 1.0,
+    "tecnico": 0.9855072498321533,
+    "codigo": 1.0,
+    "train": 2192,
+    "validation": 226
+  },
+  "bpe-hybrid": {
+    "data": "bpe-hybrid",
+    "checkpoint": "data/gpu/ckpt-classic15-hybrid.pt",
+    "accuracy": 1.0,
+    "narrativo": 1.0,
+    "tecnico": 1.0,
+    "codigo": 1.0,
+    "train": 2192,
+    "validation": 226
+  },
+  "bpe-grammar": {
+    "data": "bpe-grammar",
+    "checkpoint": "data/gpu/ckpt-classic15-grammar.pt",
+    "accuracy": 1.0,
+    "narrativo": 1.0,
+    "tecnico": 1.0,
+    "codigo": 1.0,
+    "train": 2192,
+    "validation": 226
+  }
+}
