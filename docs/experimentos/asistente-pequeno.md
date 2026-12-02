@@ -712,6 +712,33 @@ Variantes:
 - **BPE base gana**.
 - La morfología no ayuda a localizar el span.
 
+## F42: CLI extractivo
+
+Se implementó:
+
+- tokenizer BPE con merges remapeados a los IDs del modelo;
+- clasificación por `classifier-domain.pt`;
+- copia por `span-joint-20.pt`;
+- resumen por primera oración;
+- CLI `assistant_extractive.py`.
+
+Pruebas reales:
+
+| Entrada | Salida | Correcto |
+| --- | --- | --- |
+| Texto narrativo | `tecnico` | no |
+| Texto técnico | `tecnico` | sí |
+| Código | `codigo` | sí |
+| Copiar `hidalgo` | `El hidalgo ` | no exacto |
+| Copiar `fotosíntesis` | `La fotosíntesis convierte ` | no exacto |
+
+Conclusión:
+
+- El CLI funciona técnicamente.
+- La clasificación no generaliza a textos narrativos largos.
+- El span incluye contexto de más.
+- **No está listo como asistente de usuario.**
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |
