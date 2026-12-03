@@ -46,7 +46,7 @@ class Tokenizer:
 
 
 def load_span(device):
-    checkpoint = torch.load(DATA / "gpu/span-joint-20.pt", map_location=device, weights_only=False)
+    checkpoint = torch.load(DATA / "gpu/span-500-20.pt", map_location=device, weights_only=False)
     state = checkpoint["span"]
     vocabulary = state["base.embedding.weight"].shape[0]
     base = TransformerLM(vocabulary, 8, 1536, 384, 8, activation_checkpoint=False).to(device)

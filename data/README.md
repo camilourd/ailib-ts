@@ -123,6 +123,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-symbols-500.json`: F51 pretraining 500 pasos, 3 semillas.
 - `tokenizer-gpu-base-500.json`, `tokenizer-gpu-classifier-500.json`: F52 base y clasificador de 500 pasos.
 - `tokenizer-gpu-span-500-10.json`: F53 span 500 a 10 épocas.
+- `tokenizer-gpu-span-500-20.json`: F54 span 500 a 20 épocas, 0.7254.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.

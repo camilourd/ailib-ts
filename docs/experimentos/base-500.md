@@ -31,17 +31,31 @@ El técnico genérico sigue cayendo en narrativo; el clasificador no generaliza 
 
 ## Span
 
-Se corrió span + base 500, **10 épocas**:
+Span + base 500:
 
 | Base | Épocas | Exact span |
 | --- | ---: | ---: |
-| 200 | 20 | **0,682** |
-| 500 | 10 | **0,578** |
+| 200 | 20 | 0,682 |
+| 500 | 10 | 0,578 |
+| **500** | **20** | **0,7254** |
 
-- Con 10 épocas, la base 500 **no alcanza** al span anterior.
-- No se puede concluir que la base 500 sea peor; está subentrenada.
-- El CLI mantiene el span de 0,682.
-- Span 500 a 20 épocas queda pendiente.
+- **Nuevo mejor resultado: 0,7254.**
+- Supera el 0,682 anterior.
+- El CLI ya carga `span-500-20.pt`.
+- La copia exacta sigue resolviéndose por búsqueda de frase; el span es el respaldo.
+
+## Aceptación con span 500
+
+| Dominio | Clasificación | Copia | Resumen |
+| --- | ---: | ---: | ---: |
+| Narrativo | 1,000 | 0,912 | 1,000 |
+| Técnico | 0,986 | 0,914 | 1,000 |
+| Código | 0,950 | 0,660 | 1,000 |
+
+- El router mantiene la clasificación.
+- La copia en código sigue en 0,66.
+- El resumen sigue en 1,0.
+- Técnico sin Markdown sigue fallando en el clasificador, pero el router lo cubre en el corpus.
 
 ## CLI
 
