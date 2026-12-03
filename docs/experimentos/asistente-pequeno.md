@@ -843,6 +843,37 @@ Se probó un clasificador de n-gramas con preprocesado:
 - No es una mejora limpia; es otro trade-off.
 - No se integró al CLI.
 
+## F48: router de dos ramas
+
+Se probó:
+
+- tokenizer de código con símbolos;
+- router determinista código/texto;
+- rama texto con el clasificador real;
+- aceptación sobre corpus real.
+
+Tokenizer de símbolos:
+
+| Corpus | BPE | Símbolos | Ratio |
+| --- | ---: | ---: | ---: |
+| Código | 16.801 | 16.857 | 1,003 |
+| Técnico | 12.185 | 12.184 | 1,000 |
+| Narrativo | 10.322 | 10.322 | 1,000 |
+
+- El tokenizer de símbolos **no comprime mejor**; en código empeora 0,3%.
+
+Router:
+
+| Dominio | Clasificación | Copia | Resumen |
+| --- | ---: | ---: | ---: |
+| Narrativo | 1,000 | 0,912 | 1,000 |
+| Técnico | **0,986** | 0,914 | 1,000 |
+| Código | **0,950** | 0,660 | 1,000 |
+
+- El router por señales estructurales **sí arregla técnico/código** en el corpus.
+- Un técnico sin Markdown sigue cayendo en narrativo.
+- La copia en código es débil: 0,66.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

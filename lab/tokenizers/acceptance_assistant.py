@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, "lab/tokenizers")
-from assistant_extractive import Tokenizer, classify_linear, load_classifier, summarize  # noqa: E402
+from assistant_extractive import Tokenizer, route_text, summarize  # noqa: E402
 
 DATA = Path("data")
 DOMAINS = ["narrativo", "tecnico", "codigo"]
@@ -23,13 +23,10 @@ def passages(text: str, domain: str) -> list[str]:
 
 
 def main() -> None:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    tokenizer = Tokenizer()
-    base, classifier = load_classifier(device)
     results = {}
     for domain in DOMAINS:
         values = passages((DATA / f"corpora/{domain}-validation.txt").read_text(encoding="utf-8"), domain)[:100]
-        classification = sum(classify_linear(base, classifier, tokenizer, value, device) == domain for value in values)
+        classification = sum(route_text(value) == domain for value in values)
         copy_correct = 0
         summary_correct = 0
         for value in values:

@@ -72,12 +72,27 @@ def load_classifier(device):
     base.load_state_dict(checkpoint["model"])
     base.eval()
     classifier = torch.nn.Linear(384, 3).to(device)
-    path = DATA / "gpu/classifier-domain-v2.pt"
+    path = DATA / "gpu/classifier-real-bpe.pt"
     if not path.exists():
-        path = DATA / "gpu/classifier-domain.pt"
+        path = DATA / "gpu/classifier-domain-v2.pt" if (DATA / "gpu/classifier-domain-v2.pt").exists() else DATA / "gpu/classifier-domain.pt"
     classifier.load_state_dict(torch.load(path, map_location=device, weights_only=False)["classifier"])
     classifier.eval()
     return base, classifier
+
+
+def route_text(text: str) -> str:
+    lowered = text.lower()
+    code_hits = sum(marker in lowered for marker in [
+        "def ", "return ", "const ", "let ", "function ", "class ", "import ", "=>", "};", "});",
+    ])
+    markdown_hits = sum(marker in lowered for marker in [
+        "## ", "**", "```", "- ", "> ", "[](", "|", "`",
+    ])
+    if code_hits >= 2 and code_hits >= markdown_hits:
+        return "codigo"
+    if markdown_hits >= 2:
+        return "tecnico"
+    return "narrativo"
 
 
 def classify_text(text: str, device) -> str:
@@ -179,8 +194,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = Tokenizer()
     if args.task == "clasificar":
-        base, classifier = load_classifier(device)
-        answer = classify_linear(base, classifier, tokenizer, args.text, device)
+        answer = route_text(args.text)
         print(json.dumps({"task": "clasificar", "answer": answer}, ensure_ascii=False))
     elif args.task == "copiar":
         model = load_span(device)
