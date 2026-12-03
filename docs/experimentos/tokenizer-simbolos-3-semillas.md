@@ -65,24 +65,40 @@ t ≈ **1,17**.
 
 Con 3 semillas, la diferencia **no es estadísticamente concluyente**. No se puede afirmar que el tokenizer de símbolos empeore código; solo que **no muestra una ganancia**.
 
-## Conclusión
+## Pretraining 500 pasos
 
-> **La seed 1 era ruido. Con 3 semillas no hay evidencia de que los símbolos mejoren código; la diferencia observada no es significativa. Y esto es solo pretraining corto, no el esquema completo.**
+Mismo diseño, 500 pasos, 3 semillas:
 
-## Lo que falta para un veredicto real
+| Dominio | BPE | Símbolos | Diferencia | t |
+| --- | ---: | ---: | ---: | ---: |
+| Código | **1,4450** | 1,4789 | **+0,0339** | **2,14** |
+| Técnico | **2,9194** | 2,9466 | +0,0272 | 1,10 |
+| Narrativo | **2,4416** | 2,4488 | +0,0071 | 0,68 |
+| Global | **2,4416** | 2,4488 | +0,0071 | — |
 
-1. Pretraining más largo: 1.000–2.000 pasos, 3 semillas.
-2. SFT/clasificador/span con tokenizer de símbolos.
-3. Router y aceptación end-to-end.
-4. VRAM, latencia y coste.
+- A 500 pasos, los símbolos **empeoran código** 0,034 BPB.
+- La diferencia de código es apenas significativa (t≈2,14).
+- Técnico y narrativo también empeoran, pero sin significancia clara.
+- **No hay ninguna señal de ganancia.**
 
-El pretraining a 200 pasos es un **screening**, no el veredicto final.
+## Veredicto final de pretraining
+
+> **La seed 1 de 200 pasos era ruido. A 500 pasos, el tokenizer de símbolos empeora código, técnico y narrativo. No se adopta para la rama de código.**
+
+Esto no es el esquema completo de SFT/span, pero **no justifica financiarlo**: el pretraining largo ya muestra que el tokenizer no aporta.
 
 ## Qué queda
 
 - El router estructural sigue siendo útil para aceptación.
-- El tokenizer de símbolos no se adopta **todavía**.
-- Si se quiere una rama de código, debe justificarse por clasificación/span/latencia, no por BPB corto.
+- La rama de código debe justificarse por clasificación/span/latencia, no por tokenizer.
+- No se entrena SFT/span con símbolos.
+- Si se quiere una rama de código, usar BPE y mejorarla con datos/tarea.
+
+## Verificación
+
+- `data/tokenizer-gpu-symbols-500.json`
+- [router-dos-ramas.md](router-dos-ramas.md)
+- [tokenizer-simbolos-3-semillas.md](tokenizer-simbolos-3-semillas.md)
 
 ## Verificación
 
