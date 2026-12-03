@@ -59,4 +59,35 @@ for (const [name, text] of Object.entries(datasets)) {
     stats[name] = { bpe, code: codeTokens, chars: text.length, ratio: codeTokens / bpe };
 }
 writeFileSync("data/tokenizer-code-symbols.json", `${JSON.stringify(stats, null, 2)}\n`, "utf8");
-console.log(stats);
+
+const trainTokens: number[] = [];
+const testSets: Record<string, number[]> = {};
+const validationSets: Record<string, number[]> = {};
+const bytes: Record<string, number> = {};
+for (const domain of ["narrativo", "tecnico", "codigo"]) {
+    const train = readFileSync(`data/corpora/${domain}-train.txt`, "utf8");
+    const validation = readFileSync(`data/corpora/${domain}-validation.txt`, "utf8");
+    const test = readFileSync(`data/corpora/${domain}-test.txt`, "utf8");
+    trainTokens.push(...code.encode(train));
+    validationSets[domain] = code.encode(validation);
+    testSets[domain] = code.encode(test);
+    bytes[domain] = Buffer.byteLength(test);
+}
+bytes.test = bytes.narrativo as number;
+bytes.external = bytes.narrativo as number;
+writeFileSync(
+    "data/gpu/f18-mixture-bpe-symbols.json",
+    `${JSON.stringify({
+        name: "f18-mixture-bpe-symbols",
+        vocabulary: code.vocabularySize,
+        exact: true,
+        trainTokens,
+        testTokens: testSets.narrativo,
+        externalTokens: validationSets.narrativo,
+        testSets,
+        validationSets,
+        bytes,
+    })}\n`,
+    "utf8",
+);
+console.log(stats, "vocab", code.vocabularySize);

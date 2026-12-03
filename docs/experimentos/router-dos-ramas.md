@@ -80,8 +80,37 @@ Aceptación:
 - Aceptación 500 casos.
 - Encoder preentrenado solo con LoRA/inferencia.
 
+## Experimento 5: entrenar el 15M con símbolos
+
+Mismo F18, 200 pasos, 15M, una semilla:
+
+| Dominio | BPE | Símbolos | Diferencia |
+| --- | ---: | ---: | ---: |
+| Narrativo | 2,722 | **2,713** | −0,009 |
+| Técnico | **3,347** | 3,384 | **+0,037** |
+| Código | 2,089 | **2,059** | **−0,030** |
+| Global | 2,722 | **2,713** | −0,009 |
+
+- El tokenizer de símbolos **mejora código** (2,089 → 2,059).
+- **Empeora técnico** (3,347 → 3,384).
+- Narrativo mejora marginalmente.
+- El global mejora 0,009, pero el efecto real es un **trade-off código/técnico**.
+- Una semilla; falta replicar.
+
+## Conclusión definitiva
+
+> **Entrenar sí cambia el veredicto: el tokenizer de símbolos no comprime mejor, pero en código mejora 0,030 BPB. No es gratis: técnico empeora 0,037. Sirve para una rama de código, no para el modelo único.**
+
+## Lo que sigue
+
+- Replicar con 3 semillas.
+- Probar el tokenizer de símbolos solo en la rama de código.
+- Clasificador/span de código con ese tokenizer.
+- No usarlo para narrativo/técnico.
+
 ## Verificación
 
 - [tokenizer-code-symbols.json](../../data/tokenizer-code-symbols.json)
+- [tokenizer-gpu-symbols-base.json](../../data/tokenizer-gpu-symbols-base.json)
 - [tokenizer-gpu-acceptance.json](../../data/tokenizer-gpu-acceptance.json)
 - [asistente-pequeno.md](asistente-pequeno.md)

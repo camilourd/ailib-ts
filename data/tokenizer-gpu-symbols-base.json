@@ -1,0 +1,42 @@
+{
+  "name": "f18-mixture-bpe-symbols",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "classic",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 2,
+  "gradAccum": 4,
+  "activationCheckpoint": true,
+  "startStep": 0,
+  "resumedFrom": null,
+  "blocks": 8,
+  "hidden": 1536,
+  "vocabulary": 2058,
+  "parameters": 15779082,
+  "peakMemoryMB": 330.24658203125,
+  "seconds": 47.17660474777222,
+  "tokensPerSecond": 4341.134786934219,
+  "bpb_test": 2.7127375941614837,
+  "bpb_external": 2.705963046683212,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 2.7127375941614837,
+    "tecnico": 3.3835215848434457,
+    "codigo": 2.059004636324675
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}
