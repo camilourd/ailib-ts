@@ -45,11 +45,20 @@ class Tokenizer:
         return b"".join(self.vocab[token] for token in tokens).decode("utf-8", errors="replace")
 
 
+def base_from_state(state, device):
+    vocabulary, model = state["embedding.weight"].shape
+    blocks = 1 + max(int(key.split(".")[1]) for key in state if key.startswith("blocks."))
+    hidden = state["blocks.0.ffn.0.weight"].shape[0]
+    base = TransformerLM(vocabulary, blocks, hidden, model, 8, activation_checkpoint=False).to(device)
+    base.load_state_dict(state)
+    base.eval()
+    return base
+
+
 def load_span(device):
     checkpoint = torch.load(DATA / "gpu/span-500-20.pt", map_location=device, weights_only=False)
     state = checkpoint["span"]
-    vocabulary = state["base.embedding.weight"].shape[0]
-    base = TransformerLM(vocabulary, 8, 1536, 384, 8, activation_checkpoint=False).to(device)
+    base = base_from_state({key.removeprefix("base."): value for key, value in state.items() if key.startswith("base.")}, device)
     model = SpanHead(base).to(device)
     model.load_state_dict(state)
     model.eval()
@@ -66,17 +75,19 @@ def load_sft(device):
 
 
 def load_classifier(device):
-    checkpoint = torch.load(DATA / "gpu/ckpt-classic15-f18.pt", map_location=device, weights_only=False)
-    vocabulary = checkpoint["model"]["embedding.weight"].shape[0]
-    base = TransformerLM(vocabulary, 8, 1536, 384, 8, activation_checkpoint=False).to(device)
-    base.load_state_dict(checkpoint["model"])
-    base.eval()
-    classifier = torch.nn.Linear(384, 3).to(device)
-    path = DATA / "gpu/classifier-domain-500.pt"
+    path = DATA / "gpu/classifier-30m.pt"
     if not path.exists():
-        path = DATA / "gpu/classifier-real-bpe.pt"
+        path = DATA / "gpu/classifier-domain-500.pt"
+    base_path = DATA / "gpu/ckpt-30m.pt"
+    if not base_path.exists():
+        base_path = DATA / "gpu/ckpt-classic15-500.pt"
+    checkpoint = torch.load(base_path, map_location=device, weights_only=False)
+    state = checkpoint["model"]
+    base = base_from_state(state, device)
+    classifier = torch.nn.Linear(state["embedding.weight"].shape[1], 3).to(device)
     if not path.exists():
-        path = DATA / "gpu/classifier-domain-v2.pt" if (DATA / "gpu/classifier-domain-v2.pt").exists() else DATA / "gpu/classifier-domain.pt"
+        path = DATA / "gpu/classifier-domain.pt"
+    classifier.load_state_dict(torch.load(path, map_location=device, weights_only=False)["classifier"])
     classifier.load_state_dict(torch.load(path, map_location=device, weights_only=False)["classifier"])
     classifier.eval()
     return base, classifier
