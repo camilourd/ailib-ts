@@ -107,7 +107,7 @@ La seed 1 era **ruido**. Con 3 semillas:
 | Técnico | 3,3644 | **3,3569** | −0,0075 |
 | Narrativo | 2,7387 | **2,7282** | −0,0105 |
 
-> **El tokenizer de símbolos no mejora código; lo empeora 0,029 BPB. No se adopta para la rama de código.**
+> **El tokenizer de símbolos no muestra ganancia en código con 3 semillas; la diferencia de 0,029 BPB no es significativa (t≈1,17). No se adopta, pero el pretraining de 200 pasos no es el veredicto final.**
 
 Detalle en [tokenizer-simbolos-3-semillas.md](tokenizer-simbolos-3-semillas.md).
 

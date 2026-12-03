@@ -56,16 +56,33 @@ La seed 1 sugería que el tokenizer de símbolos mejoraba código aunque comprim
 - Mejora técnico y narrativo de forma marginal.
 - El efecto global es pequeño y **no justifica una rama de código basada en BPB**.
 
+## Significancia
+
+Diferencia de código: **+0,0286** a favor de BPE.
+Desviación estándar: BPE 0,0386; símbolos 0,0173.
+Error estándar de la diferencia: **0,0244**.
+t ≈ **1,17**.
+
+Con 3 semillas, la diferencia **no es estadísticamente concluyente**. No se puede afirmar que el tokenizer de símbolos empeore código; solo que **no muestra una ganancia**.
+
 ## Conclusión
 
-> **La seed 1 era ruido. El tokenizer de símbolos no mejora código; lo empeora 0,029 BPB con 3 semillas. No se adopta para la rama de código.**
+> **La seed 1 era ruido. Con 3 semillas no hay evidencia de que los símbolos mejoren código; la diferencia observada no es significativa. Y esto es solo pretraining corto, no el esquema completo.**
+
+## Lo que falta para un veredicto real
+
+1. Pretraining más largo: 1.000–2.000 pasos, 3 semillas.
+2. SFT/clasificador/span con tokenizer de símbolos.
+3. Router y aceptación end-to-end.
+4. VRAM, latencia y coste.
+
+El pretraining a 200 pasos es un **screening**, no el veredicto final.
 
 ## Qué queda
 
 - El router estructural sigue siendo útil para aceptación.
-- El tokenizer de símbolos no se usa.
-- Si se quiere una rama de código, debe justificarse por otra métrica: clasificación, span, latencia o estructura, no por BPB.
-- Próximo: probar el tokenizer de símbolos en clasificación/span de código, no en LM.
+- El tokenizer de símbolos no se adopta **todavía**.
+- Si se quiere una rama de código, debe justificarse por clasificación/span/latencia, no por BPB corto.
 
 ## Verificación
 
