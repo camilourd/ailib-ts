@@ -1,0 +1,16 @@
+{
+  "name": "f18-expanded-bpe",
+  "seed": 1,
+  "steps": 1000,
+  "model": 512,
+  "blocks": 9,
+  "hidden": 2048,
+  "parameters": 30471680,
+  "bpb_test": 2.0146694613208798,
+  "domainBpb": {
+    "narrativo": 2.042541065145864,
+    "tecnico": 2.8362184478905834,
+    "codigo": 1.3856175535653075
+  },
+  "bpb_external": 2.0146694613208798
+}
