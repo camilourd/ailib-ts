@@ -1,0 +1,42 @@
+{
+  "name": "f18-mixture-bpe-2k",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "classic",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 2,
+  "gradAccum": 4,
+  "activationCheckpoint": true,
+  "startStep": 0,
+  "resumedFrom": null,
+  "blocks": 8,
+  "hidden": 1536,
+  "vocabulary": 2048,
+  "parameters": 15771392,
+  "peakMemoryMB": 329.0419921875,
+  "seconds": 113.41350221633911,
+  "tokensPerSecond": 4514.453658466054,
+  "bpb_test": 2.4213457389000173,
+  "bpb_external": 2.424714556955178,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 2.4213457389000173,
+    "tecnico": 2.8965926832995863,
+    "codigo": 1.455416743516012
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}

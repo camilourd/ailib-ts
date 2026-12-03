@@ -1,4 +1,5 @@
 # F43: clasificador con features precomputadas.
+import argparse
 import json
 from pathlib import Path
 
@@ -34,8 +35,12 @@ def encode(base, rows, device):
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", default="data/gpu/ckpt-classic15-f18.pt")
+    parser.add_argument("--out", default="data/gpu/classifier-domain-v2.pt")
+    args = parser.parse_args()
     device = torch.device("cuda")
-    checkpoint = torch.load(DATA / "gpu/ckpt-classic15-f18.pt", map_location=device, weights_only=False)
+    checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     vocabulary = checkpoint["model"]["embedding.weight"].shape[0]
     base = TransformerLM(vocabulary, 8, 1536, 384, 8, activation_checkpoint=False).to(device)
     base.load_state_dict(checkpoint["model"])
@@ -61,7 +66,7 @@ def main() -> None:
         "validation": len(validation_x),
         "accuracy": accuracy,
     }
-    torch.save({"classifier": classifier.state_dict(), "result": result}, DATA / "gpu/classifier-domain-v2.pt")
+    torch.save({"classifier": classifier.state_dict(), "result": result}, args.out)
     print(result)
 
 

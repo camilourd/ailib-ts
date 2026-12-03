@@ -72,7 +72,9 @@ def load_classifier(device):
     base.load_state_dict(checkpoint["model"])
     base.eval()
     classifier = torch.nn.Linear(384, 3).to(device)
-    path = DATA / "gpu/classifier-real-bpe.pt"
+    path = DATA / "gpu/classifier-domain-500.pt"
+    if not path.exists():
+        path = DATA / "gpu/classifier-real-bpe.pt"
     if not path.exists():
         path = DATA / "gpu/classifier-domain-v2.pt" if (DATA / "gpu/classifier-domain-v2.pt").exists() else DATA / "gpu/classifier-domain.pt"
     classifier.load_state_dict(torch.load(path, map_location=device, weights_only=False)["classifier"])
