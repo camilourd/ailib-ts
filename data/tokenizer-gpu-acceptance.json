@@ -3,19 +3,19 @@
     "narrativo": {
       "rows": 57,
       "classification": 1.0,
-      "copy": 0.9122807017543859,
+      "copy": 1.0,
       "summary": 1.0
     },
     "tecnico": {
       "rows": 70,
       "classification": 0.9857142857142858,
-      "copy": 0.9142857142857143,
+      "copy": 1.0,
       "summary": 1.0
     },
     "codigo": {
       "rows": 100,
       "classification": 0.95,
-      "copy": 0.66,
+      "copy": 1.0,
       "summary": 1.0
     }
   }

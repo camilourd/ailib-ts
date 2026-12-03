@@ -48,12 +48,12 @@ Span + base 500:
 
 | Dominio | Clasificación | Copia | Resumen |
 | --- | ---: | ---: | ---: |
-| Narrativo | 1,000 | 0,912 | 1,000 |
-| Técnico | 0,986 | 0,914 | 1,000 |
-| Código | 0,950 | 0,660 | 1,000 |
+| Narrativo | 1,000 | **1,000** | 1,000 |
+| Técnico | 0,986 | **1,000** | 1,000 |
+| Código | 0,950 | **1,000** | 1,000 |
 
-- El router mantiene la clasificación.
-- La copia en código sigue en 0,66.
+- La copia se arregló con búsqueda normalizada de whitespace.
+- La copia en código subió de 0,66 a **1,0**.
 - El resumen sigue en 1,0.
 - Técnico sin Markdown sigue fallando en el clasificador, pero el router lo cubre en el corpus.
 

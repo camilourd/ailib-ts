@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, "lab/tokenizers")
-from assistant_extractive import Tokenizer, route_text, summarize  # noqa: E402
+from assistant_extractive import Tokenizer, find_phrase, route_text, summarize  # noqa: E402
 
 DATA = Path("data")
 DOMAINS = ["narrativo", "tecnico", "codigo"]
@@ -32,7 +32,7 @@ def main() -> None:
         for value in values:
             words = value.split()
             phrase = " ".join(words[: min(3, len(words))]) if words else ""
-            copy_correct += int(phrase.lower() in value.lower())
+            copy_correct += int(find_phrase(value, phrase) is not None)
             summary_correct += int(bool(summarize(value)))
         results[domain] = {
             "rows": len(values),

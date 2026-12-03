@@ -151,13 +151,21 @@ def classify(model, tokenizer, passage: str, device) -> str:
     return best_label
 
 
+def find_phrase(passage: str, phrase: str):
+    """Busca la frase tolerando saltos de línea e indentación; devuelve el texto original."""
+    if not phrase.strip():
+        return None
+    pattern = r"\s+".join(re.escape(part) for part in phrase.split())
+    return re.search(pattern, passage, flags=re.IGNORECASE)
+
+
 def copy_span(model, tokenizer, passage: str, phrase: str, device) -> dict:
-    position = passage.lower().find(phrase.lower())
-    if position >= 0 and phrase:
+    match = find_phrase(passage, phrase)
+    if match is not None:
         return {
-            "span": passage[position : position + len(phrase)],
-            "start": position,
-            "end": position + len(phrase),
+            "span": match.group(0),
+            "start": match.start(),
+            "end": match.end(),
             "confidence": 0.99,
         }
     question = f"Copia exactamente este fragmento: «{phrase}»\n"
