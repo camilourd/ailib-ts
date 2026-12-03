@@ -31,10 +31,17 @@ El técnico genérico sigue cayendo en narrativo; el clasificador no generaliza 
 
 ## Span
 
-Se lanzó span + base 500, 20 épocas. **No terminó** por tiempo; se detuvo.
+Se corrió span + base 500, **10 épocas**:
 
-- Mejor span medido: **0,682** con base de 200 pasos.
-- No hay resultado de span con base 500.
+| Base | Épocas | Exact span |
+| --- | ---: | ---: |
+| 200 | 20 | **0,682** |
+| 500 | 10 | **0,578** |
+
+- Con 10 épocas, la base 500 **no alcanza** al span anterior.
+- No se puede concluir que la base 500 sea peor; está subentrenada.
+- El CLI mantiene el span de 0,682.
+- Span 500 a 20 épocas queda pendiente.
 
 ## CLI
 
