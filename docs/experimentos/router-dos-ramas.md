@@ -97,16 +97,25 @@ Mismo F18, 200 pasos, 15M, una semilla:
 - El global mejora 0,009, pero el efecto real es un **trade-off código/técnico**.
 - Una semilla; falta replicar.
 
-## Conclusión definitiva
+## Conclusión definitiva (3 semillas)
 
-> **Entrenar sí cambia el veredicto: el tokenizer de símbolos no comprime mejor, pero en código mejora 0,030 BPB. No es gratis: técnico empeora 0,037. Sirve para una rama de código, no para el modelo único.**
+La seed 1 era **ruido**. Con 3 semillas:
+
+| Dominio | BPE | Símbolos | Diferencia |
+| --- | ---: | ---: | ---: |
+| Código | **2,0448** | 2,0735 | **+0,0287 peor** |
+| Técnico | 3,3644 | **3,3569** | −0,0075 |
+| Narrativo | 2,7387 | **2,7282** | −0,0105 |
+
+> **El tokenizer de símbolos no mejora código; lo empeora 0,029 BPB. No se adopta para la rama de código.**
+
+Detalle en [tokenizer-simbolos-3-semillas.md](tokenizer-simbolos-3-semillas.md).
 
 ## Lo que sigue
 
-- Replicar con 3 semillas.
-- Probar el tokenizer de símbolos solo en la rama de código.
-- Clasificador/span de código con ese tokenizer.
-- No usarlo para narrativo/técnico.
+- El router estructural sigue siendo útil para aceptación.
+- La rama de código debe justificarse por clasificación/span/latencia, no por BPB.
+- No usar el tokenizer de símbolos para el LM.
 
 ## Verificación
 

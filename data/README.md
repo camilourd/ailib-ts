@@ -119,6 +119,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-preprocess.json`: F47 clasificador con símbolos.
 - `tokenizer-code-symbols.json`: F48 compresión del tokenizer de código.
 - `tokenizer-gpu-symbols-base.json`: F49 15M entrenado con símbolos.
+- `tokenizer-gpu-symbols-3seeds.json`: F50 réplica 3 semillas BPE vs símbolos.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.
