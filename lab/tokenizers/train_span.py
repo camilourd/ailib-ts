@@ -47,6 +47,8 @@ def main() -> None:
     parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
     parser.add_argument("--data", default="assistant-bpe-span")
     parser.add_argument("--train-base", action="store_true")
+    parser.add_argument("--freeze-blocks", type=int, default=0)
+    parser.add_argument("--save-every", action="store_true")
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -59,17 +61,23 @@ def main() -> None:
         activation_checkpoint=False,
     ).to(device)
     base.load_state_dict(checkpoint["model"])
-    if not args.train_base:
+    if not args.train_base and args.freeze_blocks == 0:
         for parameter in base.parameters():
             parameter.requires_grad_(False)
         base.eval()
+    elif args.freeze_blocks > 0:
+        for name, parameter in base.named_parameters():
+            if name.startswith("embedding") or any(name.startswith(f"blocks.{index}.") for index in range(args.freeze_blocks)):
+                parameter.requires_grad_(False)
+        base.train()
     model = SpanHead(base).to(device)
-    if args.train_base:
+    if args.train_base or args.freeze_blocks > 0:
         model.train()
     train = load_rows(f"data/{args.data}-train.json")
     validation = load_rows(f"data/{args.data}-validation.json")
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     generator = torch.Generator().manual_seed(1)
+    best = -1.0
     for step in range(args.steps):
         optimizer.zero_grad(set_to_none=True)
         order = torch.randperm(len(train), generator=generator).tolist()
@@ -95,6 +103,21 @@ def main() -> None:
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
         print(f"paso {step}: {total / max(1, count):.4f}", flush=True)
+        if args.save_every:
+            correct = 0
+            model.eval()
+            with torch.no_grad():
+                for row in validation:
+                    inputs = torch.tensor([row["input"]], dtype=torch.long, device=device)
+                    passage_start = torch.tensor([row["passageStart"]], dtype=torch.long, device=device)
+                    start_logits, end_logits = model(inputs, passage_start)
+                    correct += int(int(start_logits.argmax()) == row["start"] and int(end_logits.argmax()) == row["end"])
+            exact = correct / max(1, len(validation))
+            print(f"  validación {step}: {exact:.4f}", flush=True)
+            if exact > best and args.save is not None:
+                best = exact
+                torch.save({"span": model.state_dict()}, args.save)
+            model.train()
 
     correct = 0
     model.eval()
@@ -112,7 +135,7 @@ def main() -> None:
         "params": sum(p.numel() for p in model.parameters()),
     }
     Path(args.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    if args.save is not None:
+    if args.save is not None and not args.save_every:
         torch.save({"span": model.state_dict()}, args.save)
     print(result)
 
