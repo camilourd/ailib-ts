@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.7488986849784851,
+  "narrativo": 0.0,
+  "tecnico": 1.0,
+  "codigo": 1.0,
+  "train": 2196,
+  "validation": 227
+}

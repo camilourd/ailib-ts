@@ -819,6 +819,30 @@ Aceptación sobre `tecnico-validation`:
 - Copia y resumen siguen funcionando.
 - **El asistente no está listo para texto técnico libre.**
 
+## F47: preprocesado de símbolos Markdown/código
+
+Se probó un clasificador de n-gramas con preprocesado:
+
+- fences ` ``` ` → `CODEBLOCK`;
+- `**` → `BOLD`;
+- backticks → `CODE`;
+- headings → `HEADING`;
+- bullets → `BULLET`;
+- citas → `QUOTE`;
+- enlaces → `LINK`;
+- indentación → `INDENT`;
+- operadores → `OP_...`.
+
+| Clasificador | Accuracy | Narrativo | Técnico | Código |
+| --- | ---: | ---: | ---: | ---: |
+| N-gramas normal | 0,712 | — | — | — |
+| **N-gramas + símbolos** | **0,749** | **0,000** | **1,000** | **1,000** |
+
+- Los símbolos **sí separan técnico/código**.
+- Pero el modelo se sesga a técnico y **pierde narrativo**.
+- No es una mejora limpia; es otro trade-off.
+- No se integró al CLI.
+
 ## Estado de las 4 tareas siguientes
 
 | Tarea | Estado |

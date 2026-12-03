@@ -116,6 +116,7 @@ texto del Proyecto Gutenberg (eBook #2000), de dominio público.
 - `tokenizer-gpu-acceptance.json`: F44/F45 aceptación del asistente.
 - `tokenizer-gpu-real-classifiers.json`: F46 clasificadores reales por variante.
 - `classifier-real-*-train.json`, `classifier-real-*-validation.json`: F46 datasets.
+- `tokenizer-gpu-preprocess.json`: F47 clasificador con símbolos.
 - `tokenizer-f18-bpe-hybrid-vocab.json`: vocabulario híbrido.
 - `tokenizer-f18-bpe-vocab.json`, `tokenizer-f18-unigram-vocab.json`: bytes de vocabulario para decodificar.
 - `assistant-*-ood.json`: sets OOD.
