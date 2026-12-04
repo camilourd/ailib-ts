@@ -1,0 +1,42 @@
+{
+  "name": "sweep-08-prefix-suffix-symbols",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "classic",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 2,
+  "gradAccum": 4,
+  "activationCheckpoint": true,
+  "startStep": 0,
+  "resumedFrom": null,
+  "blocks": 8,
+  "hidden": 1536,
+  "vocabulary": 2101,
+  "parameters": 15812149,
+  "peakMemoryMB": 334.21484375,
+  "seconds": 113.82555556297302,
+  "tokensPerSecond": 4498.111144441024,
+  "bpb_test": 2.187357224607849,
+  "bpb_external": 2.192873827339336,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 2.187357224607849,
+    "tecnico": 3.097333883125341,
+    "codigo": 1.7969747408829475
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}
