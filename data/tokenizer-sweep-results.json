@@ -1,0 +1,82 @@
+[
+  {
+    "name": "sweep-08-prefix-suffix-symbols",
+    "params": 5816885,
+    "bpbTest": 2.9744883982995773,
+    "narrativo": 2.9744883982995773,
+    "tecnico": 4.267534356224847,
+    "codigo": 3.4218103149531505
+  },
+  {
+    "name": "sweep-06-symbols",
+    "params": 5794826,
+    "bpbTest": 2.9764116884602445,
+    "narrativo": 2.9764116884602445,
+    "tecnico": 4.312121849230739,
+    "codigo": 3.253397503208606
+  },
+  {
+    "name": "sweep-01-prefix",
+    "params": 5793287,
+    "bpbTest": 2.9777254090652963,
+    "narrativo": 2.9777254090652963,
+    "tecnico": 4.251153186627571,
+    "codigo": 3.3232873953064415
+  },
+  {
+    "name": "sweep-02-suffix",
+    "params": 5807138,
+    "bpbTest": 2.9870394227946147,
+    "narrativo": 2.9870394227946147,
+    "tecnico": 4.353498045769514,
+    "codigo": 3.308772988846363
+  },
+  {
+    "name": "sweep-00-base",
+    "params": 5789183,
+    "bpbTest": 2.9915027881179257,
+    "narrativo": 2.9915027881179257,
+    "tecnico": 4.2963128214952615,
+    "codigo": 3.2761086318772734
+  },
+  {
+    "name": "sweep-03-prefix-suffix",
+    "params": 5811242,
+    "bpbTest": 2.9963219810992388,
+    "narrativo": 2.9963219810992388,
+    "tecnico": 4.172867906090594,
+    "codigo": 3.353676302011949
+  },
+  {
+    "name": "sweep-05-prefix-suffix-preps",
+    "params": 5818937,
+    "bpbTest": 2.99726509594002,
+    "narrativo": 2.99726509594002,
+    "tecnico": 4.332215056498129,
+    "codigo": 3.3917017109671597
+  },
+  {
+    "name": "sweep-09-all",
+    "params": 5837405,
+    "bpbTest": 3.0101023736549726,
+    "narrativo": 3.0101023736549726,
+    "tecnico": 4.239269323476063,
+    "codigo": 3.2254606279550524
+  },
+  {
+    "name": "sweep-04-prepositions",
+    "params": 5796878,
+    "bpbTest": 3.0187859448966923,
+    "narrativo": 3.0187859448966923,
+    "tecnico": 4.294625956885829,
+    "codigo": 3.2977097241339792
+  },
+  {
+    "name": "sweep-07-grammar",
+    "params": 5802008,
+    "bpbTest": 3.02459065501442,
+    "narrativo": 3.02459065501442,
+    "tecnico": 4.249949630584963,
+    "codigo": 3.3154298798075876
+  }
+]

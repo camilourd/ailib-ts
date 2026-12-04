@@ -485,7 +485,7 @@ def train(
         "seconds": elapsed,
         "tokensPerSecond": (STEPS * batch_size * grad_accum * CONTEXT) / max(1e-9, elapsed),
         "bpb_test": evaluate(model, test, payload["bytes"].get("test", payload["bytes"]["narrativo"])),
-        "bpb_external": evaluate(model, external, payload["bytes"]["external"]),
+        "bpb_external": evaluate(model, external, payload["bytes"].get("external", payload["bytes"]["narrativo"])),
         "moeUsage": [
             usage
             for module in model.modules()
