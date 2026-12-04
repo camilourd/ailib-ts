@@ -50,25 +50,25 @@ No se puede descartar definitivamente con 100 pasos/5.8M, pero **no hay señal f
 
 ## Confirmación a 15M
 
-El screening a 5.8M/100 no era suficiente. Se entrenó el mejor a 15M/500:
-
 | Tokenizer | Params | BPB test | Narrativo | Técnico | Código |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Base | 15,77M | 2,4246 | 2,3494 | 3,1655 | 1,9263 |
-| **pref+suf+símbolos** | 15,81M | **2,1874** | **2,1874** | **3,0973** | **1,7970** |
+| pref+suf+símbolos | 15,81M | 2,1874 | 2,1874 | 3,0973 | 1,7970 |
+| **símbolos** | **15,78M** | **2,1468** | **2,1468** | **3,1112** | **1,8154** |
 
-- Gana **0,2372 BPB**.
+- **Símbolos solos es el mejor: 2,1468.**
+- Gana 0,2778 BPB al base.
 - Gana en los tres dominios.
-- No es ruido de 0,017; el efecto aparece al entrenar más.
+- Pref+suf+símbolos queda segundo.
 - Una seed; falta replicar.
 
 ## Veredicto actualizado
 
-> **El screening corto subestimó el tokenizer. A 15M/500, prefijo+sufijo+símbolos gana 0,237 BPB. No se descarta: se confirma.**
+> **Símbolos solos no era el problema: era la mejor combinación a 15M. Gana 0,278 BPB al base.**
 
 ## Pendiente
 
-- 06 símbolos y 01 prefijos a 15M/500.
+- Prefijos a 15M/500.
 - 3 seeds del ganador.
 - Si se sostiene, llevar a 30M.
 
@@ -76,6 +76,6 @@ El screening a 5.8M/100 no era suficiente. Se entrenó el mejor a 15M/500:
 
 - `lab/tokenizers/build_tokenizer_sweep.ts`
 - `data/tokenizer-sweep-results.json`
+- `data/tokenizer-confirm-06.json`
 - `data/tokenizer-confirm-08.json`
-- `data/gpu/result-sweep-*.json`
-- `data/gpu/result-confirm-08.json`
+- `data/gpu/result-confirm-06.json`
