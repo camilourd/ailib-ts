@@ -1,0 +1,12 @@
+[
+  {
+    "checkpoint": "data/gpu/ckpt-15m-modern.pt",
+    "parameters": 20495744,
+    "domainBpb": {
+      "narrativo": 2.2614973238412395,
+      "tecnico": 3.0542567862574983,
+      "codigo": 1.7746397385120998
+    },
+    "bpb_test": 2.303307537273151
+  }
+]

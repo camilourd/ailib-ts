@@ -1,0 +1,12 @@
+[
+  {
+    "checkpoint": "data/gpu/ckpt-15m-classic-expanded.pt",
+    "parameters": 15771392,
+    "domainBpb": {
+      "narrativo": 2.3494097272238403,
+      "tecnico": 3.1655207782990873,
+      "codigo": 1.9263354959680568
+    },
+    "bpb_test": 2.424590458501831
+  }
+]
