@@ -49,7 +49,14 @@ def base_from_state(state, device):
     vocabulary, model = state["embedding.weight"].shape
     blocks = 1 + max(int(key.split(".")[1]) for key in state if key.startswith("blocks."))
     hidden = state["blocks.0.ffn.0.weight"].shape[0]
-    base = TransformerLM(vocabulary, blocks, hidden, model, 8, activation_checkpoint=False).to(device)
+    modern = "blocks.0.ffn.w1.weight" in state
+    if modern:
+        hidden = state["blocks.0.ffn.w1.weight"].shape[0]
+    base = TransformerLM(
+        vocabulary, blocks, hidden, model, 8, activation_checkpoint=False,
+        norm_kind="rms" if modern else "layer",
+        ffn_kind="swiglu" if modern else "relu",
+    ).to(device)
     base.load_state_dict(state)
     base.eval()
     return base
@@ -75,10 +82,14 @@ def load_sft(device):
 
 
 def load_classifier(device):
-    path = DATA / "gpu/classifier-30m.pt"
+    path = DATA / "gpu/classifier-30m-modern.pt"
+    if not path.exists():
+        path = DATA / "gpu/classifier-30m.pt"
     if not path.exists():
         path = DATA / "gpu/classifier-domain-500.pt"
-    base_path = DATA / "gpu/ckpt-30m.pt"
+    base_path = DATA / "gpu/ckpt-30m-modern-iso.pt"
+    if not base_path.exists():
+        base_path = DATA / "gpu/ckpt-30m.pt"
     if not base_path.exists():
         base_path = DATA / "gpu/ckpt-classic15-500.pt"
     checkpoint = torch.load(base_path, map_location=device, weights_only=False)

@@ -42,11 +42,17 @@ def main() -> None:
     parser.add_argument("--hidden", type=int, default=1536)
     parser.add_argument("--model", type=int, default=384)
     parser.add_argument("--heads", type=int, default=8)
+    parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
     args = parser.parse_args()
     device = torch.device("cuda")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     vocabulary = checkpoint["model"]["embedding.weight"].shape[0]
-    base = TransformerLM(vocabulary, args.blocks, args.hidden, args.model, args.heads, activation_checkpoint=False).to(device)
+    base = TransformerLM(
+        vocabulary, args.blocks, args.hidden, args.model, args.heads,
+        norm_kind="rms" if args.variant == "modern" else "layer",
+        ffn_kind="swiglu" if args.variant == "modern" else "relu",
+        activation_checkpoint=False,
+    ).to(device)
     base.load_state_dict(checkpoint["model"])
     for parameter in base.parameters():
         parameter.requires_grad_(False)

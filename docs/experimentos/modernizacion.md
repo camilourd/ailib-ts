@@ -44,17 +44,24 @@ Para comparar justo, modern con `d_ff=1344`:
 - sin checkpointing (cabía en 3 GB);
 - contexto 128.
 
+## Asistente modern30
+
+- Clasificador sobre features modern30: **1,000** en validación.
+- CLI actualizado para cargar modern30 (RMSNorm/SwiGLU).
+- Span modern30 con freeze 6, 20 épocas: **0,6734**.
+- El span 15M de **0,7254** sigue mejor.
+- No se adopta span modern30.
+
 ## Lo que falta
 
-1. Reentrenar clasificador y span sobre modern30.
-2. Actualizar loaders para RMSNorm/SwiGLU.
-3. GQA.
-4. KV cache.
-5. Contexto 256/512.
+1. Span modern30 joint completo.
+2. GQA.
+3. KV cache.
+4. Contexto 256/512.
 
 ## Decisión
 
-> **RMSNorm + SwiGLU mejoran el LM a igualdad de parámetros. El 30M modern iso es la nueva mejor base: 1,9677 BPB.**
+> **Modern30 es la nueva base y el nuevo clasificador. El span sigue en 15M.**
 
 ## Verificación
 
