@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "technical": 1500,
+    "narrative": 1500,
+    "validation": 1832
+  },
+  "long_only": {
+    "narrativo-30-100": {
+      "rows": 107,
+      "accuracy": 1.0
+    },
+    "narrativo-100-250": {
+      "rows": 113,
+      "accuracy": 1.0
+    },
+    "narrativo-250-600": {
+      "rows": 112,
+      "accuracy": 1.0
+    },
+    "tecnico-30-100": {
+      "rows": 629,
+      "accuracy": 0.9284578561782837
+    },
+    "tecnico-100-250": {
+      "rows": 563,
+      "accuracy": 0.9982237815856934
+    },
+    "tecnico-250-600": {
+      "rows": 308,
+      "accuracy": 1.0
+    }
+  },
+  "stratified": {
+    "narrativo-30-100": {
+      "rows": 107,
+      "accuracy": 1.0
+    },
+    "narrativo-100-250": {
+      "rows": 113,
+      "accuracy": 1.0
+    },
+    "narrativo-250-600": {
+      "rows": 112,
+      "accuracy": 1.0
+    },
+    "tecnico-30-100": {
+      "rows": 629,
+      "accuracy": 0.9300476908683777
+    },
+    "tecnico-100-250": {
+      "rows": 563,
+      "accuracy": 0.9982237815856934
+    },
+    "tecnico-250-600": {
+      "rows": 308,
+      "accuracy": 1.0
+    }
+  }
+}
