@@ -1,6 +1,6 @@
-# Modernización del LM: estado
+# Modernización del LM: RMSNorm + SwiGLU
 
-## Qué significa modernizar
+## Qué se probó
 
 | Pieza | Classic | Modern |
 | --- | --- | --- |
@@ -11,9 +11,7 @@
 | Contexto | 128 | 128 |
 | RoPE | Sí | Sí |
 
-`TransformerLM` soporta `variant="modern"` con RMSNorm + SwiGLU.
-
-## 15M modern vs classic
+## 15M: modern vs classic
 
 Mismo corpus ampliado, 500 pasos:
 
@@ -22,39 +20,44 @@ Mismo corpus ampliado, 500 pasos:
 | 15M classic | 15,77M | 2,4246 |
 | **15M modern** | 20,50M | **2,3033** |
 
-Modern gana **0,1213 BPB** a 15M.
+Modern gana **0,1213 BPB**, pero con 30% más parámetros.
 
-## 30M modern iso-parámetro
+## 30M iso-parámetro
 
-Para que no fueran 40M, se usó `d_ff=1344`:
+Para comparar justo, modern con `d_ff=1344`:
 
-| Modelo | Params | Pasos | BPB test |
-| --- | ---: | ---: | ---: |
-| 30M classic | 30,47M | 1.000 | **2,0147** |
-| 30M modern iso | 30,17M | 100 | 2,9465 |
+| Modelo | Params | Pasos | BPB test | Narrativo | Técnico | Código |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30M classic | 30,47M | 1.000 | 2,0147 | 2,0425 | 2,8362 | 1,3856 |
+| **30M modern iso** | 30,17M | 1.000 | **1,9677** | **1,9879** | **2,7869** | **1,3458** |
 
-- **100 pasos no son comparables con 1.000.**
-- El 2,9465 es solo un checkpoint temprano.
-- No se puede concluir que modern30 sea peor.
-- Faltan 900 pasos.
+- Modern gana **0,0470 BPB** global.
+- Gana en narrativo, técnico y código.
+- Con **0,3M menos parámetros**.
+- **Sí se adopta como base.**
 
-## Tiempo
+## Cómo se entrenó
 
-- 100 pasos modern30 iso ≈ una sesión larga.
-- 1.000 pasos ≈ 10 sesiones/tramos.
-- El cuello es tiempo de GPU, no código.
+- 100 pasos iniciales;
+- resume de 100 a 1.000;
+- batch 1, grad accum 8;
+- sin checkpointing (cabía en 3 GB);
+- contexto 128.
+
+## Lo que falta
+
+1. Reentrenar clasificador y span sobre modern30.
+2. Actualizar loaders para RMSNorm/SwiGLU.
+3. GQA.
+4. KV cache.
+5. Contexto 256/512.
 
 ## Decisión
 
-- 15M modern **sí mejora** al classic 15M.
-- 30M modern iso **no tiene veredicto**; solo 100 pasos.
-- 30M classic sigue siendo la mejor base medida.
-- No se adopta modern30 sin 1.000 pasos.
+> **RMSNorm + SwiGLU mejoran el LM a igualdad de parámetros. El 30M modern iso es la nueva mejor base: 1,9677 BPB.**
 
 ## Verificación
 
-- `data/tokenizer-gpu-base-15m-modern.json`
 - `data/tokenizer-gpu-base-30m-modern-iso.json`
-- Checkpoints:
-  - `ckpt-15m-modern.pt`
-  - `ckpt-30m-modern-iso.pt` (paso 100)
+- Checkpoint: `data/gpu/ckpt-30m-modern-iso.pt`
+- Comparación: `data/tokenizer-gpu-base-30m.json`
