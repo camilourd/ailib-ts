@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "technical": 1476,
+    "narrative": 5020,
+    "train": 2360,
+    "validation": 1300
+  },
+  "short": {
+    "accuracy": 0.9307692050933838,
+    "tecnico": 0.9729729890823364,
+    "narrativo": 0.9183266758918762
+  },
+  "long": {
+    "accuracy": 0.942307710647583,
+    "tecnico": 0.9391891956329346,
+    "narrativo": 0.9432271122932434
+  },
+  "predictions": {
+    "short": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "long": [
+      0,
+      0,
+      1,
+      2
+    ]
+  }
+}

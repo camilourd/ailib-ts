@@ -112,6 +112,12 @@ def classify_prose(text: str, device) -> str:
             values[binascii.crc32(gram.encode("utf-8")) % 4096] += 1.0
     total = sum(values)
     vector = torch.tensor([[value / total if total else 0.0 for value in values]], device=device)
+    if len(text.split()) <= 40 and (DATA / "gpu/classifier-short.pt").exists():
+        model = torch.nn.Linear(4096, 2).to(device)
+        model.load_state_dict(torch.load(DATA / "gpu/classifier-short.pt", map_location=device, weights_only=False)["model"])
+        model.eval()
+        with torch.no_grad():
+            return ["narrativo", "tecnico"][int(model(vector).argmax())]
     model = torch.nn.Linear(4096, 3).to(device)
     model.load_state_dict(torch.load(DATA / "gpu/classifier-technical-prose.pt", map_location=device, weights_only=False)["model"])
     model.eval()
