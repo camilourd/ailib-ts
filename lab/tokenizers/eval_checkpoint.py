@@ -21,6 +21,7 @@ def main() -> None:
     parser.add_argument("--hidden", type=int, default=1536)
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
+    parser.add_argument("--context", type=int, default=128)
     args = parser.parse_args()
     payload = json.loads((DATA / "gpu/f18-expanded-bpe.json").read_text(encoding="utf-8"))
     device = torch.device("cuda")
@@ -41,9 +42,9 @@ def main() -> None:
         total = 0.0
         count = 0
         with torch.no_grad():
-            for start in range(0, len(data) - 129, 128):
-                x = data[start : start + 128][None, :]
-                y = data[start + 1 : start + 129][None, :]
+            for start in range(0, len(data) - args.context - 1, args.context):
+                x = data[start : start + args.context][None, :]
+                y = data[start + 1 : start + args.context + 1][None, :]
                 loss = F.cross_entropy(model(x).view(-1, payload["vocabulary"]), y.view(-1))
                 total += loss.item()
                 count += 1

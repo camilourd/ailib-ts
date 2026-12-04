@@ -44,6 +44,28 @@ Para comparar justo, modern con `d_ff=1344`:
 - sin checkpointing (cabía en 3 GB);
 - contexto 128.
 
+## Contexto 256
+
+El modern30 entrenado a 128 se evaluó a 256:
+
+| Contexto | BPB test |
+| --- | ---: |
+| 128 | 1,9677 |
+| 256 sin adaptar | 1,9937 |
+
+Aguanta, pero empeora 0,026.
+
+Luego se adaptó 100 pasos a contexto 256:
+
+| Modelo | Contexto | BPB test | Narrativo | Técnico | Código |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| modern30 | 128 | 1,9677 | 1,9879 | 2,7869 | 1,3458 |
+| **modern30-256** | **256** | **1,8731** | **1,8905** | **2,7012** | **1,2466** |
+
+- **Nuevo mejor BPB: 1,8731.**
+- Gana en los tres dominios.
+- 100 pasos de adaptación bastaron.
+
 ## Asistente modern30
 
 - Clasificador sobre features modern30: **1,000**.
@@ -51,26 +73,20 @@ Para comparar justo, modern con `d_ff=1344`:
 - Span modern30 **joint completo**, 20 épocas: **0,7601**.
 - Supera al span 15M de 0,7254.
 - **Se adopta el span modern30.**
-- Aceptación: narrativo 1,0; técnico 0,986; código 0,95; copia 1,0.
-
-## Span: comparación
-
-| Base | Modo | Exact span |
-| --- | --- | ---: |
-| 15M | joint | 0,7254 |
-| 30M classic | freeze6 | 0,6561 |
-| 30M modern | freeze6 | 0,6734 |
-| **30M modern** | **joint** | **0,7601** |
+- Aceptación 500: narrativo 1,0; técnico 1,0; técnico plano 1,0; código 0,93; copia 1,0.
+- Contexto 256 adaptado: BPB **1,8731**.
+- Pendiente: reentrenar clasificador/span sobre modern30-256.
 
 ## Lo que falta
 
-1. GQA.
-2. KV cache.
-3. Contexto 256/512.
+1. Clasificador/span sobre modern30-256.
+2. GQA.
+3. KV cache.
+4. Contexto 512.
 
 ## Decisión
 
-> **Modern30 es la base, el clasificador y el span. Joint completo era lo que faltaba: 0,7601.**
+> **Modern30-256 es la nueva mejor base: 1,8731 BPB. Modern30 es base, clasificador y span. Falta reentrenar el asistente sobre 256.**
 
 ## Verificación
 
