@@ -93,7 +93,33 @@ def load_classifier(device):
     return base, classifier
 
 
-def route_text(text: str) -> str:
+def clean_prose(text: str) -> str:
+    value = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
+    value = re.sub(r"`[^`]*`", " ", value)
+    value = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", value)
+    value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
+    value = re.sub(r"^#{1,6}\s*", "", value, flags=re.MULTILINE)
+    value = re.sub(r"[*_>#|]", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def classify_prose(text: str, device) -> str:
+    values = [0.0] * 4096
+    lowered = clean_prose(text).lower()
+    for length in (3, 4, 5):
+        for index in range(0, max(0, len(lowered) - length + 1)):
+            gram = lowered[index : index + length]
+            values[binascii.crc32(gram.encode("utf-8")) % 4096] += 1.0
+    total = sum(values)
+    vector = torch.tensor([[value / total if total else 0.0 for value in values]], device=device)
+    model = torch.nn.Linear(4096, 3).to(device)
+    model.load_state_dict(torch.load(DATA / "gpu/classifier-technical-prose.pt", map_location=device, weights_only=False)["model"])
+    model.eval()
+    with torch.no_grad():
+        return ["narrativo", "tecnico", "codigo"][int(model(vector).argmax())]
+
+
+def route_text(text: str, device=None) -> str:
     lowered = text.lower()
     code_hits = sum(marker in lowered for marker in [
         "def ", "return ", "const ", "let ", "function ", "class ", "import ", "=>", "};", "});",
@@ -105,7 +131,7 @@ def route_text(text: str) -> str:
         return "codigo"
     if markdown_hits >= 2:
         return "tecnico"
-    return "narrativo"
+    return classify_prose(text, device) if device is not None else "narrativo"
 
 
 def classify_text(text: str, device) -> str:
@@ -215,7 +241,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = Tokenizer()
     if args.task == "clasificar":
-        answer = route_text(args.text)
+        answer = route_text(args.text, device)
         print(json.dumps({"task": "clasificar", "answer": answer}, ensure_ascii=False))
     elif args.task == "copiar":
         model = load_span(device)
