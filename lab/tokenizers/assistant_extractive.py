@@ -48,10 +48,8 @@ class Tokenizer:
 def base_from_state(state, device):
     vocabulary, model = state["embedding.weight"].shape
     blocks = 1 + max(int(key.split(".")[1]) for key in state if key.startswith("blocks."))
-    hidden = state["blocks.0.ffn.0.weight"].shape[0]
     modern = "blocks.0.ffn.w1.weight" in state
-    if modern:
-        hidden = state["blocks.0.ffn.w1.weight"].shape[0]
+    hidden = state["blocks.0.ffn.w1.weight"].shape[0] if modern else state["blocks.0.ffn.0.weight"].shape[0]
     base = TransformerLM(
         vocabulary, blocks, hidden, model, 8, activation_checkpoint=False,
         norm_kind="rms" if modern else "layer",
@@ -63,7 +61,7 @@ def base_from_state(state, device):
 
 
 def load_span(device):
-    checkpoint = torch.load(DATA / "gpu/span-500-20.pt", map_location=device, weights_only=False)
+    checkpoint = torch.load(DATA / "gpu/span-30m-modern-joint.pt", map_location=device, weights_only=False)
     state = checkpoint["span"]
     base = base_from_state({key.removeprefix("base."): value for key, value in state.items() if key.startswith("base.")}, device)
     model = SpanHead(base).to(device)

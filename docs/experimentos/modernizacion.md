@@ -46,22 +46,31 @@ Para comparar justo, modern con `d_ff=1344`:
 
 ## Asistente modern30
 
-- Clasificador sobre features modern30: **1,000** en validación.
-- CLI actualizado para cargar modern30 (RMSNorm/SwiGLU).
-- Span modern30 con freeze 6, 20 épocas: **0,6734**.
-- El span 15M de **0,7254** sigue mejor.
-- No se adopta span modern30.
+- Clasificador sobre features modern30: **1,000**.
+- CLI carga modern30 (RMSNorm/SwiGLU).
+- Span modern30 **joint completo**, 20 épocas: **0,7601**.
+- Supera al span 15M de 0,7254.
+- **Se adopta el span modern30.**
+- Aceptación: narrativo 1,0; técnico 0,986; código 0,95; copia 1,0.
+
+## Span: comparación
+
+| Base | Modo | Exact span |
+| --- | --- | ---: |
+| 15M | joint | 0,7254 |
+| 30M classic | freeze6 | 0,6561 |
+| 30M modern | freeze6 | 0,6734 |
+| **30M modern** | **joint** | **0,7601** |
 
 ## Lo que falta
 
-1. Span modern30 joint completo.
-2. GQA.
-3. KV cache.
-4. Contexto 256/512.
+1. GQA.
+2. KV cache.
+3. Contexto 256/512.
 
 ## Decisión
 
-> **Modern30 es la nueva base y el nuevo clasificador. El span sigue en 15M.**
+> **Modern30 es la base, el clasificador y el span. Joint completo era lo que faltaba: 0,7601.**
 
 ## Verificación
 
