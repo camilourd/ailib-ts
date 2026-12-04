@@ -1,0 +1,30 @@
+{
+  "classification": {
+    "narrativo": {
+      "rows": 100,
+      "classification": 1.0,
+      "copy": 1.0,
+      "summary": 1.0
+    },
+    "tecnico": {
+      "rows": 100,
+      "classification": 1.0,
+      "copy": 1.0,
+      "summary": 1.0
+    },
+    "tecnico-plano": {
+      "rows": 100,
+      "classification": 1.0,
+      "copy": 1.0,
+      "summary": 1.0
+    },
+    "codigo": {
+      "rows": 100,
+      "classification": 0.93,
+      "copy": 1.0,
+      "summary": 1.0
+    }
+  },
+  "copy100": 1.0,
+  "rows": 500
+}
