@@ -1,0 +1,7 @@
+{
+  "checkpoint": "data/gpu/ckpt-30m-modern-256.pt",
+  "steps": 20,
+  "rows": 346,
+  "exactSpan": 0.7543352601156069,
+  "params": 30173826
+}

@@ -68,25 +68,33 @@ Luego se adaptó 100 pasos a contexto 256:
 
 ## Asistente modern30
 
-- Clasificador sobre features modern30: **1,000**.
-- CLI carga modern30 (RMSNorm/SwiGLU).
-- Span modern30 **joint completo**, 20 épocas: **0,7601**.
-- Supera al span 15M de 0,7254.
-- **Se adopta el span modern30.**
+- Clasificador 128: **1,000**.
+- Clasificador 256: **0,9967**.
+- Span 128 joint: **0,7601**.
+- Span 256 joint: **0,7543**.
+- **Se adopta clasificador 256 y span 128.**
 - Aceptación 500: narrativo 1,0; técnico 1,0; técnico plano 1,0; código 0,93; copia 1,0.
-- Contexto 256 adaptado: BPB **1,8731**.
-- Pendiente: reentrenar clasificador/span sobre modern30-256.
+
+## Span: comparación
+
+| Base | Modo | Exact span |
+| --- | --- | ---: |
+| 15M | joint | 0,7254 |
+| 30M classic | freeze6 | 0,6561 |
+| 30M modern | freeze6 | 0,6734 |
+| **30M modern 128** | **joint** | **0,7601** |
+| 30M modern 256 | joint | 0,7543 |
 
 ## Lo que falta
 
-1. Clasificador/span sobre modern30-256.
-2. GQA.
-3. KV cache.
-4. Contexto 512.
+1. GQA.
+2. KV cache.
+3. Contexto 512.
+4. Benchmark público.
 
 ## Decisión
 
-> **Modern30-256 es la nueva mejor base: 1,8731 BPB. Modern30 es base, clasificador y span. Falta reentrenar el asistente sobre 256.**
+> **Modern30-256 es la base y el clasificador. El span 128 joint sigue siendo el mejor. Aceptación 500 sin regresión.**
 
 ## Verificación
 

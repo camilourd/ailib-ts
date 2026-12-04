@@ -80,12 +80,16 @@ def load_sft(device):
 
 
 def load_classifier(device):
-    path = DATA / "gpu/classifier-30m-modern.pt"
+    path = DATA / "gpu/classifier-30m-modern-256.pt"
+    if not path.exists():
+        path = DATA / "gpu/classifier-30m-modern.pt"
     if not path.exists():
         path = DATA / "gpu/classifier-30m.pt"
     if not path.exists():
         path = DATA / "gpu/classifier-domain-500.pt"
-    base_path = DATA / "gpu/ckpt-30m-modern-iso.pt"
+    base_path = DATA / "gpu/ckpt-30m-modern-256.pt"
+    if not base_path.exists():
+        base_path = DATA / "gpu/ckpt-30m-modern-iso.pt"
     if not base_path.exists():
         base_path = DATA / "gpu/ckpt-30m.pt"
     if not base_path.exists():
