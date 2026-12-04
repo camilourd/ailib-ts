@@ -1,0 +1,12 @@
+[
+  {
+    "checkpoint": "data/gpu/ckpt-30m-modern-iso.pt",
+    "parameters": 30172800,
+    "domainBpb": {
+      "narrativo": 2.6594234921347812,
+      "tecnico": 3.6620414121231435,
+      "codigo": 2.6129813505819146
+    },
+    "bpb_test": 2.946499982576137
+  }
+]

@@ -11,53 +11,50 @@
 | Contexto | 128 | 128 |
 | RoPE | Sí | Sí |
 
-`TransformerLM` ya soporta `variant="modern"` con RMSNorm + SwiGLU.
+`TransformerLM` soporta `variant="modern"` con RMSNorm + SwiGLU.
 
-## Resultado 15M: modern vs classic
+## 15M modern vs classic
 
-Mismo corpus ampliado, 500 pasos, seed 1:
+Mismo corpus ampliado, 500 pasos:
 
-| Modelo | Params | BPB test | Narrativo | Técnico | Código |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 15M classic | 15,77M | 2,4246 | 2,3494 | 3,1655 | 1,9263 |
-| **15M modern** | 20,50M | **2,3033** | **2,2615** | **3,0543** | **1,7746** |
+| Modelo | Params | BPB test |
+| --- | ---: | ---: |
+| 15M classic | 15,77M | 2,4246 |
+| **15M modern** | 20,50M | **2,3033** |
 
-- Modern gana **0,1213 BPB**.
-- Gana en los tres dominios.
-- Tiene 30% más parámetros por SwiGLU; no es comparable solo por “15M”.
-- Aun así, **no alcanza al 30M classic** (2,0147).
+Modern gana **0,1213 BPB** a 15M.
 
-## Conclusión 15M
+## 30M modern iso-parámetro
 
-> **RMSNorm + SwiGLU sí ayudan a igualdad de receta. La arquitectura modern es mejor que la classic a 15M.**
+Para que no fueran 40M, se usó `d_ff=1344`:
 
-## 30M modern
+| Modelo | Params | Pasos | BPB test |
+| --- | ---: | ---: | ---: |
+| 30M classic | 30,47M | 1.000 | **2,0147** |
+| 30M modern iso | 30,17M | 100 | 2,9465 |
 
-El 30M moderno se lanzó pero no alcanzó 100 pasos en el tiempo disponible. No hay BPB.
+- **100 pasos no son comparables con 1.000.**
+- El 2,9465 es solo un checkpoint temprano.
+- No se puede concluir que modern30 sea peor.
+- Faltan 900 pasos.
 
-| Modelo | BPB test |
-| --- | ---: |
-| 15M classic | 2,4246 |
-| 15M modern | 2,3033 |
-| **30M classic** | **2,0147** |
-| 30M modern | pendiente |
+## Tiempo
 
-## Lo que falta
-
-1. Terminar 30M modern por tramos de 100 con `--resume`.
-2. Implementar GQA.
-3. Implementar KV cache para inferencia.
-4. Probar contexto 256/512.
-5. Comparar BPB y velocidad.
+- 100 pasos modern30 iso ≈ una sesión larga.
+- 1.000 pasos ≈ 10 sesiones/tramos.
+- El cuello es tiempo de GPU, no código.
 
 ## Decisión
 
-- Modern 15M **sí mejora** al classic 15M.
-- El **30M classic sigue siendo la mejor base**.
-- No se adopta modern 30M hasta medirlo.
+- 15M modern **sí mejora** al classic 15M.
+- 30M modern iso **no tiene veredicto**; solo 100 pasos.
+- 30M classic sigue siendo la mejor base medida.
+- No se adopta modern30 sin 1.000 pasos.
 
 ## Verificación
 
 - `data/tokenizer-gpu-base-15m-modern.json`
-- `data/tokenizer-gpu-base-15m-classic-expanded.json`
-- Checkpoints: `ckpt-15m-modern.pt`, `ckpt-15m-classic-expanded.pt`.
+- `data/tokenizer-gpu-base-30m-modern-iso.json`
+- Checkpoints:
+  - `ckpt-15m-modern.pt`
+  - `ckpt-30m-modern-iso.pt` (paso 100)
