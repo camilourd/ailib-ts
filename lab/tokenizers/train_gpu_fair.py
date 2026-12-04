@@ -484,7 +484,7 @@ def train(
         "peakMemoryMB": peak_memory,
         "seconds": elapsed,
         "tokensPerSecond": (STEPS * batch_size * grad_accum * CONTEXT) / max(1e-9, elapsed),
-        "bpb_test": evaluate(model, test, payload["bytes"]["test"]),
+        "bpb_test": evaluate(model, test, payload["bytes"].get("test", payload["bytes"]["narrativo"])),
         "bpb_external": evaluate(model, external, payload["bytes"]["external"]),
         "moeUsage": [
             usage
