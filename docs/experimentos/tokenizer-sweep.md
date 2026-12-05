@@ -72,10 +72,31 @@ No se puede descartar definitivamente con 100 pasos/5.8M, pero **no hay señal f
 - 3 seeds del ganador.
 - Si se sostiene, llevar a 30M.
 
+## 30M con símbolos
+
+Mismo modern30 iso, 1.000 pasos, contexto 128:
+
+| Modelo | Tokenizer | BPB test | Narrativo | Técnico | Código |
+| --- | --- | ---: | ---: | ---: | ---: |
+| modern30-128 | BPE | 1,9677 | 1,9879 | 2,7869 | 1,3458 |
+| **modern30-256** | **BPE** | **1,8731** | **1,8905** | **2,7012** | **1,2466** |
+| modern30-128 | símbolos | **1,8132** | **1,8132** | 2,7913 | 1,2485 |
+
+- Símbolos gana **0,0599 BPB global** al modern30-256.
+- Gana **0,0773 en narrativo**.
+- **Pierde 0,0901 en técnico.**
+- Código empata.
+- La ganancia global viene del narrativo, no de técnico.
+
+## Veredicto
+
+> **Símbolos no es mejor para todo: gana narrativo, pierde técnico. Globalmente baja 0,06, pero el asistente técnico empeoraría.**
+
+No se adopta para el asistente único. Tendría sentido como rama narrativa.
+
 ## Verificación
 
-- `lab/tokenizers/build_tokenizer_sweep.ts`
-- `data/tokenizer-sweep-results.json`
-- `data/tokenizer-confirm-06.json`
-- `data/tokenizer-confirm-08.json`
-- `data/gpu/result-confirm-06.json`
+- `data/tokenizer-gpu-base-30m-modern-symbols.json`
+- `data/gpu/base-30m-modern-symbols.json`
+- Checkpoint: `data/gpu/ckpt-30m-modern-symbols.pt`
+- [modernizacion.md](modernizacion.md)

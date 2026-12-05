@@ -1,0 +1,42 @@
+{
+  "name": "sweep-06-symbols",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "modern",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 1,
+  "gradAccum": 8,
+  "activationCheckpoint": false,
+  "startStep": 0,
+  "resumedFrom": null,
+  "blocks": 9,
+  "hidden": 1344,
+  "vocabulary": 2058,
+  "parameters": 30183050,
+  "peakMemoryMB": 620.11083984375,
+  "seconds": 394.98834109306335,
+  "tokensPerSecond": 2592.481583548146,
+  "bpb_test": 1.8131966682668212,
+  "bpb_external": 1.8203689415777102,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 1.8131966682668212,
+    "tecnico": 2.7913410132873753,
+    "codigo": 1.248491559609537
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}
