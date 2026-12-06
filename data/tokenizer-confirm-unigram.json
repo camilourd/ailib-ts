@@ -1,0 +1,42 @@
+{
+  "name": "f18-expanded-unigram",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "classic",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 2,
+  "gradAccum": 4,
+  "activationCheckpoint": true,
+  "startStep": 0,
+  "resumedFrom": null,
+  "blocks": 8,
+  "hidden": 1536,
+  "vocabulary": 2304,
+  "parameters": 15968256,
+  "peakMemoryMB": 352.3095703125,
+  "seconds": 121.42367267608643,
+  "tokensPerSecond": 4216.640698769071,
+  "bpb_test": 2.3484157094126337,
+  "bpb_external": 2.359389830029666,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 2.3484157094126337,
+    "tecnico": 3.1941044908206995,
+    "codigo": 2.2335838600866973
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}

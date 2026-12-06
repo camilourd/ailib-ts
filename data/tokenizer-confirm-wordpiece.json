@@ -1,0 +1,42 @@
+{
+  "name": "f18-expanded-wordpiece",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "classic",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 2,
+  "gradAccum": 4,
+  "activationCheckpoint": true,
+  "startStep": 0,
+  "resumedFrom": null,
+  "blocks": 8,
+  "hidden": 1536,
+  "vocabulary": 2304,
+  "parameters": 15968256,
+  "peakMemoryMB": 351.56494140625,
+  "seconds": 125.16619634628296,
+  "tokensPerSecond": 4090.561309249251,
+  "bpb_test": 2.3516501347084273,
+  "bpb_external": 2.34952958418904,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 2.3516501347084273,
+    "tecnico": 3.3137227797958237,
+    "codigo": 2.206406389321182
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}
