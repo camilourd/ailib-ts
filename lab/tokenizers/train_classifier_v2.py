@@ -43,6 +43,7 @@ def main() -> None:
     parser.add_argument("--model", type=int, default=384)
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
+    parser.add_argument("--data", default="classifier-full")
     args = parser.parse_args()
     device = torch.device("cuda")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
@@ -57,8 +58,8 @@ def main() -> None:
     for parameter in base.parameters():
         parameter.requires_grad_(False)
     base.eval()
-    train_x, train_y = encode(base, rows("classifier-full-train.json"), device)
-    validation_x, validation_y = encode(base, rows("classifier-full-validation.json"), device)
+    train_x, train_y = encode(base, rows(f"{args.data}-train.json"), device)
+    validation_x, validation_y = encode(base, rows(f"{args.data}-validation.json"), device)
     classifier = nn.Linear(args.model, 3)
     optimizer = torch.optim.AdamW(classifier.parameters(), lr=1e-3)
     for epoch in range(500):

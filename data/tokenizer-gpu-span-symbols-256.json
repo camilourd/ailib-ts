@@ -1,0 +1,7 @@
+{
+  "checkpoint": "data/gpu/ckpt-30m-modern-symbols-256.pt",
+  "steps": 20,
+  "rows": 346,
+  "exactSpan": 0.7774566473988439,
+  "params": 30184076
+}

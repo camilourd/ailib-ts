@@ -1,0 +1,5 @@
+{
+  "train": 2573,
+  "validation": 300,
+  "accuracy": 1.0
+}

@@ -15,31 +15,32 @@ DATA = Path("data")
 
 
 class Tokenizer:
-    def __init__(self) -> None:
-        raw_merges = json.loads((DATA / "tokenizer-f18-bpe-merges.json").read_text(encoding="utf-8"))
-        self.merges = [
-            (base64.b64decode(merge["left"]), base64.b64decode(merge["right"]), base64.b64decode(merge["token"]))
-            for merge in raw_merges
-        ]
+    def __init__(self, vocab_file: str = "tokenizer-f18-bpe-vocab.json") -> None:
         self.vocab = [base64.b64decode(value) for value in json.loads(
-            (DATA / "tokenizer-f18-bpe-vocab.json").read_text(encoding="utf-8")
+            (DATA / vocab_file).read_text(encoding="utf-8")
         )]
         self.byte_to_id = {value: index for index, value in enumerate(self.vocab)}
+        self.max_length = max(len(value) for value in self.vocab)
 
     def encode(self, text: str) -> list[int]:
-        sequence = [bytes([byte]) for byte in text.encode("utf-8")]
-        for left, right, token in self.merges:
-            merged = []
-            index = 0
-            while index < len(sequence):
-                if index + 1 < len(sequence) and sequence[index] == left and sequence[index + 1] == right:
-                    merged.append(token)
-                    index += 2
-                else:
-                    merged.append(sequence[index])
-                    index += 1
-            sequence = merged
-        return [self.byte_to_id[token] for token in sequence]
+        data = text.encode("utf-8")
+        tokens = []
+        position = 0
+        while position < len(data):
+            matched = None
+            for length in range(min(self.max_length, len(data) - position), 0, -1):
+                candidate = data[position : position + length]
+                if candidate in self.byte_to_id:
+                    matched = candidate
+                    break
+            if matched is None:
+                matched = data[position : position + 1]
+            tokens.append(self.byte_to_id[matched])
+            position += len(matched)
+        return tokens
+
+    def decode(self, tokens: list[int]) -> str:
+        return b"".join(self.vocab[token] for token in tokens).decode("utf-8", errors="replace")
 
     def decode(self, tokens: list[int]) -> str:
         return b"".join(self.vocab[token] for token in tokens).decode("utf-8", errors="replace")
@@ -61,7 +62,7 @@ def base_from_state(state, device):
 
 
 def load_span(device):
-    checkpoint = torch.load(DATA / "gpu/span-30m-modern-joint.pt", map_location=device, weights_only=False)
+    checkpoint = torch.load(DATA / "gpu/span-symbols-256.pt", map_location=device, weights_only=False)
     state = checkpoint["span"]
     base = base_from_state({key.removeprefix("base."): value for key, value in state.items() if key.startswith("base.")}, device)
     model = SpanHead(base).to(device)
@@ -80,18 +81,16 @@ def load_sft(device):
 
 
 def load_classifier(device):
-    path = DATA / "gpu/classifier-30m-modern-256.pt"
+    path = DATA / "gpu/classifier-symbols-256.pt"
+    if not path.exists():
+        path = DATA / "gpu/classifier-30m-modern-256.pt"
     if not path.exists():
         path = DATA / "gpu/classifier-30m-modern.pt"
-    if not path.exists():
-        path = DATA / "gpu/classifier-30m.pt"
-    if not path.exists():
-        path = DATA / "gpu/classifier-domain-500.pt"
-    base_path = DATA / "gpu/ckpt-30m-modern-256.pt"
+    base_path = DATA / "gpu/ckpt-30m-modern-symbols-256.pt"
+    if not base_path.exists():
+        base_path = DATA / "gpu/ckpt-30m-modern-256.pt"
     if not base_path.exists():
         base_path = DATA / "gpu/ckpt-30m-modern-iso.pt"
-    if not base_path.exists():
-        base_path = DATA / "gpu/ckpt-30m.pt"
     if not base_path.exists():
         base_path = DATA / "gpu/ckpt-classic15-500.pt"
     checkpoint = torch.load(base_path, map_location=device, weights_only=False)
@@ -258,7 +257,7 @@ def main() -> None:
     parser.add_argument("--phrase", default="")
     args = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    tokenizer = Tokenizer()
+    tokenizer = Tokenizer("tokenizer-symbols-vocab.json")
     if args.task == "clasificar":
         answer = route_text(args.text, device)
         print(json.dumps({"task": "clasificar", "answer": answer}, ensure_ascii=False))
