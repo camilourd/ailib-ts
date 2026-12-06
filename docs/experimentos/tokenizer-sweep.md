@@ -72,31 +72,26 @@ No se puede descartar definitivamente con 100 pasos/5.8M, pero **no hay señal f
 - 3 seeds del ganador.
 - Si se sostiene, llevar a 30M.
 
-## 30M con símbolos
-
-Mismo modern30 iso, 1.000 pasos, contexto 128:
+## 30M con símbolos a 256
 
 | Modelo | Tokenizer | BPB test | Narrativo | Técnico | Código |
 | --- | --- | ---: | ---: | ---: | ---: |
-| modern30-128 | BPE | 1,9677 | 1,9879 | 2,7869 | 1,3458 |
-| **modern30-256** | **BPE** | **1,8731** | **1,8905** | **2,7012** | **1,2466** |
-| modern30-128 | símbolos | **1,8132** | **1,8132** | 2,7913 | 1,2485 |
+| modern30-256 | BPE | 1,8731 | 1,8905 | 2,7012 | 1,2466 |
+| **modern30-256** | **símbolos** | **1,7351** | **1,7351** | 2,7042 | **1,1922** |
 
-- Símbolos gana **0,0599 BPB global** al modern30-256.
-- Gana **0,0773 en narrativo**.
-- **Pierde 0,0901 en técnico.**
-- Código empata.
-- La ganancia global viene del narrativo, no de técnico.
+- Símbolos-256 gana **0,1381 BPB global**.
+- Gana **0,1554 en narrativo**.
+- **Técnico empata**: 2,7042 vs 2,7012 (−0,0031).
+- Gana **0,0543 en código**.
+- **Es el mejor modelo único.**
+- No hace falta dual: símbolos-256 domina a BPE-256 en global, narrativo y código; técnico está empatado.
 
-## Veredicto
+## Veredicto final
 
-> **Símbolos no es mejor para todo: gana narrativo, pierde técnico. Globalmente baja 0,06, pero el asistente técnico empeoraría.**
-
-No se adopta para el asistente único. Tendría sentido como rama narrativa.
+> **La mejor combinación es símbolos + contexto 256. No es un híbrido: es el tokenizer de símbolos entrenado más tiempo y a contexto 256.**
 
 ## Verificación
 
-- `data/tokenizer-gpu-base-30m-modern-symbols.json`
-- `data/gpu/base-30m-modern-symbols.json`
-- Checkpoint: `data/gpu/ckpt-30m-modern-symbols.pt`
+- `data/tokenizer-gpu-base-30m-modern-symbols-256.json`
+- Checkpoint: `data/gpu/ckpt-30m-modern-symbols-256.pt`
 - [modernizacion.md](modernizacion.md)
