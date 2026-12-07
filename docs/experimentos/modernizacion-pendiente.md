@@ -6,11 +6,31 @@ Implementado en `Attention`:
 
 - `kv_heads` configurable;
 - `heads % kv_heads == 0`;
-- proyecciones separadas `q_proj` / `kv_proj`;
-- expansión de K/V a `heads` con `repeat_interleave`;
-- checkpoints clásicos siguen usando `qkv` y cargan igual.
+- `q_proj` / `kv_proj` separados;
+- expansión K/V con `repeat_interleave`;
+- checkpoints clásicos siguen cargando.
 
-No se entrenó un 30M GQA todavía. No hay métrica de calidad.
+Entrenado:
+
+- modern30 iso, `d_model=512`, 9 bloques, `d_ff=1344`;
+- 2 KV heads;
+- símbolos-256;
+- 1.000 pasos, contexto 256.
+
+| Modelo | Params | BPB | Narrativo | Técnico | Código |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| modern30 símbolos | 30,18M | 1,7351 | 1,7351 | 2,7042 | 1,1922 |
+| **modern30 GQA** | **26,64M** | **1,7004** | **1,7004** | 2,7588 | 1,2439 |
+
+- GQA gana **0,0347 BPB global**.
+- Gana **0,0347 en narrativo**.
+- **Pierde 0,0546 en técnico.**
+- **Pierde 0,0517 en código.**
+- Usa **3,5M menos parámetros**.
+
+Veredicto:
+
+> **GQA mejora el global y narrativo con menos parámetros, pero empeora técnico y código. No es adopción automática para el asistente técnico.**
 
 ## KV cache
 
@@ -19,13 +39,11 @@ Implementado:
 - `Attention.forward_cached`;
 - `Block.forward_cached`;
 - `TransformerLM.forward_cached`;
-- RoPE con offset absoluto;
-- cache por bloque.
+- RoPE con offset absoluto.
 
 Verificación numérica:
 
 ```
-modelo random, 5 tokens:
 max |full - cached| = 4.768e-7
 ```
 
@@ -33,33 +51,30 @@ Con y sin GQA.
 
 ## Contexto 512
 
-El modelo símbolos-256 evaluado a 512 sin adaptar:
-
 | Contexto | BPB |
 | ---: | ---: |
 | 256 | **1,7351** |
 | 512 sin adaptar | 1,8134 |
 
-Empeora 0,078. No se adopta.
+Empeora 0,078. No se adopta sin adaptación.
 
-Falta adaptación de 100 pasos a 512.
+## Qué queda
 
-## Qué queda realmente
-
-1. Entrenar 30M GQA y comparar calidad.
-2. Adaptar a 512 y medir.
+1. Adaptar a 512 (100 pasos).
+2. Decidir GQA para técnico/código o solo narrativo.
 3. Benchmark público.
 4. Código 0,93.
 
 ## Decisión
 
-- GQA/KV: **implementados y verificados**.
-- No hay modelo GQA entrenado.
+- GQA/KV: implementados y medidos.
+- GQA global mejor; técnico/código peor.
 - 512 no se adopta sin adaptación.
-- El asistente sigue en símbolos-256.
+- Asistente sigue en símbolos-256 no-GQA.
 
 ## Verificación
 
+- `data/tokenizer-gpu-base-30m-gqa-symbols-256.json`
+- `data/tokenizer-gpu-base-30m-modern-symbols-512.json`
 - `lab/tokenizers/train_gpu_fair.py`
-- `data/tokenizer-gpu-base-30m-modern-symbols-512.json` (evaluación 512)
 - [modernizacion.md](modernizacion.md)

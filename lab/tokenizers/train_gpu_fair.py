@@ -415,6 +415,7 @@ def train(
     batch_size: int = 8,
     grad_accum: int = 1,
     activation_checkpoint: bool = False,
+    kv_heads: int | None = None,
     save_path: str | None = None,
     resume_path: str | None = None,
 ) -> dict:
@@ -433,7 +434,7 @@ def train(
             payload["vocabulary"], blocks, hidden, model_size, heads,
             "post" if arch == "postnorm" else "pre",
             norm_kind, ffn_kind, parallel, position,
-            dropout, layer_scale, tie_embedding, moe_experts, moe_topk, moe_random, activation_checkpoint,
+            dropout, layer_scale, tie_embedding, moe_experts, moe_topk, moe_random, activation_checkpoint, kv_heads,
         ).to(device)
     data = torch.tensor(payload["trainTokens"], dtype=torch.long, device=device)
     test = torch.tensor(payload["testTokens"], dtype=torch.long, device=device)
@@ -583,6 +584,7 @@ def main() -> None:
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--grad-accum", type=int, default=1)
     parser.add_argument("--activation-checkpoint", action="store_true")
+    parser.add_argument("--kv-heads", type=int, default=None)
     parser.add_argument("--save", default=None)
     parser.add_argument("--resume", default=None)
     parser.add_argument("--out", default="data/gpu/results-fair.json")
@@ -594,7 +596,7 @@ def main() -> None:
     STEPS = args.steps
     results = []
     for name in args.names.split(","):
-        results.append(train(name, args.seed, args.blocks, args.hidden, args.model, args.heads, args.arch, args.variant, args.lr, args.schedule, args.weight_decay, args.dropout, args.layer_scale, args.tie_embedding, args.moe_experts, args.moe_topk, args.moe_random, args.moe_balance, args.batch, args.grad_accum, args.activation_checkpoint, args.save, args.resume))
+        results.append(train(name, args.seed, args.blocks, args.hidden, args.model, args.heads, args.arch, args.variant, args.lr, args.schedule, args.weight_decay, args.dropout, args.layer_scale, args.tie_embedding, args.moe_experts, args.moe_topk, args.moe_random, args.moe_balance, args.batch, args.grad_accum, args.activation_checkpoint, args.kv_heads, args.save, args.resume))
         torch.cuda.empty_cache()
         Path(args.out).write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     print(f"guardado: {args.out}", flush=True)
