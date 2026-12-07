@@ -22,8 +22,9 @@ def main() -> None:
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--variant", choices=["classic", "modern"], default="classic")
     parser.add_argument("--context", type=int, default=128)
+    parser.add_argument("--data", default="f18-expanded-bpe")
     args = parser.parse_args()
-    payload = json.loads((DATA / "gpu/f18-expanded-bpe.json").read_text(encoding="utf-8"))
+    payload = json.loads((DATA / f"gpu/{args.data}.json").read_text(encoding="utf-8"))
     device = torch.device("cuda")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     model = TransformerLM(

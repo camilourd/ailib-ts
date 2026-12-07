@@ -27,10 +27,10 @@ HEADS = 8
 LayerNorm = nn.LayerNorm
 
 
-def rope(q: torch.Tensor, k: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+def rope(q: torch.Tensor, k: torch.Tensor, offset: int = 0) -> tuple[torch.Tensor, torch.Tensor]:
     batch, heads, length, dimension = q.shape
     half = dimension // 2
-    positions = torch.arange(length, device=q.device, dtype=torch.float32)
+    positions = torch.arange(offset, offset + length, device=q.device, dtype=torch.float32)
     frequencies = torch.exp(
         -math.log(10000.0) * torch.arange(0, half, device=q.device, dtype=torch.float32) / half
     )
@@ -45,24 +45,59 @@ def rope(q: torch.Tensor, k: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
 
 
 class Attention(nn.Module):
-    def __init__(self, model: int, heads: int, position: str = "rope") -> None:
+    def __init__(self, model: int, heads: int, position: str = "rope", kv_heads: int | None = None) -> None:
         super().__init__()
         self.heads = heads
+        self.kv_heads = heads if kv_heads is None else kv_heads
+        if heads % self.kv_heads != 0:
+            raise ValueError("heads debe ser múltiplo de kv_heads")
         self.model = model
         self.position = position
-        self.qkv = nn.Linear(model, model * 3)
+        self.qkv = nn.Linear(model, model * 3) if self.kv_heads == heads else None
+        if self.qkv is None:
+            self.q_proj = nn.Linear(model, model)
+            self.kv_proj = nn.Linear(model, 2 * self.kv_heads * (model // heads))
         self.output = nn.Linear(model, model)
+
+    def _qkv(self, x: torch.Tensor, offset: int = 0):
+        batch, length, _ = x.shape
+        if self.qkv is not None:
+            q, k, v = self.qkv(x).chunk(3, dim=-1)
+            q = q.view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
+            k = k.view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
+            v = v.view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
+        else:
+            q = self.q_proj(x).view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
+            k, v = self.kv_proj(x).chunk(2, dim=-1)
+            k = k.view(batch, length, self.kv_heads, self.model // self.heads).transpose(1, 2)
+            v = v.view(batch, length, self.kv_heads, self.model // self.heads).transpose(1, 2)
+        if self.position == "rope":
+            q, k = rope(q, k, offset)
+        return q, k, v
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         batch, length, _ = x.shape
-        q, k, v = self.qkv(x).chunk(3, dim=-1)
-        q = q.view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
-        k = k.view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
-        v = v.view(batch, length, self.heads, self.model // self.heads).transpose(1, 2)
-        if self.position == "rope":
-            q, k = rope(q, k)
+        q, k, v = self._qkv(x)
+        if self.kv_heads != self.heads:
+            k = k.repeat_interleave(self.heads // self.kv_heads, dim=1)
+            v = v.repeat_interleave(self.heads // self.kv_heads, dim=1)
         attended = F.scaled_dot_product_attention(q, k, v, is_causal=True)
         return self.output(attended.transpose(1, 2).contiguous().view(batch, length, self.model))
+
+    def forward_cached(self, x: torch.Tensor, cache=None):
+        batch, length, _ = x.shape
+        offset = 0 if cache is None else cache[0].shape[2]
+        q, k, v = self._qkv(x, offset)
+        if cache is not None:
+            previous_k, previous_v = cache
+            k = torch.cat((previous_k, k), dim=2)
+            v = torch.cat((previous_v, v), dim=2)
+        new_cache = (k, v)
+        if self.kv_heads != self.heads:
+            k = k.repeat_interleave(self.heads // self.kv_heads, dim=1)
+            v = v.repeat_interleave(self.heads // self.kv_heads, dim=1)
+        attended = F.scaled_dot_product_attention(q, k, v, is_causal=cache is None and q.shape[2] == k.shape[2])
+        return self.output(attended.transpose(1, 2).contiguous().view(batch, length, self.model)), new_cache
 
 
 class RMSNorm(nn.Module):
@@ -146,6 +181,7 @@ class Block(nn.Module):
         moe_topk: int = 1,
         moe_random: bool = False,
         activation_checkpoint: bool = False,
+        kv_heads: int | None = None,
     ) -> None:
         super().__init__()
         self.activation_checkpoint = activation_checkpoint
@@ -156,7 +192,7 @@ class Block(nn.Module):
         self.ffn_scale = nn.Parameter(torch.ones(model)) if layer_scale else None
         norm = LayerNorm if norm_kind == "layer" else RMSNorm
         self.norm1 = norm(model)
-        self.attention = Attention(model, heads, position)
+        self.attention = Attention(model, heads, position, kv_heads)
         self.norm2 = norm(model)
         self.ffn = (
             MoEFFN(model, hidden, moe_experts, moe_topk, moe_random)
@@ -188,6 +224,11 @@ class Block(nn.Module):
         if self.parallel:
             return x + attention + ffn
         return ffn_input + ffn
+
+    def forward_cached(self, x: torch.Tensor, cache=None):
+        attention, new_cache = self.attention.forward_cached(self.norm1(x), cache)
+        hidden = x + self.dropout(attention)
+        return hidden + self.dropout(self.ffn(self.norm2(hidden))), new_cache
 
     def zero_output(self) -> None:
         self.attention.output.weight.data.zero_()
@@ -246,6 +287,7 @@ class TransformerLM(nn.Module):
         moe_topk: int = 1,
         moe_random: bool = False,
         activation_checkpoint: bool = False,
+        kv_heads: int | None = None,
     ) -> None:
         super().__init__()
         self.activation_checkpoint = activation_checkpoint
@@ -253,7 +295,7 @@ class TransformerLM(nn.Module):
         if tie_embedding:
             nn.init.normal_(self.embedding.weight, std=0.02)
         self.blocks = nn.ModuleList(
-            Block(model, heads, hidden, norm_mode, norm_kind, ffn_kind, parallel, position, dropout, layer_scale, moe_experts, moe_topk, moe_random)
+            Block(model, heads, hidden, norm_mode, norm_kind, ffn_kind, parallel, position, dropout, layer_scale, moe_experts, moe_topk, moe_random, False, kv_heads)
             for _ in range(blocks)
         )
         self.block_kwargs = {
@@ -270,6 +312,7 @@ class TransformerLM(nn.Module):
             "moe_experts": moe_experts,
             "moe_topk": moe_topk,
             "moe_random": moe_random,
+            "kv_heads": kv_heads,
         }
         self.norm = LayerNorm(model) if norm_kind == "layer" else RMSNorm(model)
         self.output = None if tie_embedding else nn.Linear(model, vocabulary)
@@ -284,6 +327,17 @@ class TransformerLM(nn.Module):
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         x = self.features(tokens)
         return F.linear(x, self.embedding.weight) if self.output is None else self.output(x)
+
+    def forward_cached(self, tokens: torch.Tensor, caches=None):
+        x = self.embedding(tokens)
+        new_caches = []
+        for index, block in enumerate(self.blocks):
+            cache = None if caches is None else caches[index]
+            x, new_cache = block.forward_cached(x, cache)
+            new_caches.append(new_cache)
+        x = self.norm(x)
+        logits = F.linear(x, self.embedding.weight) if self.output is None else self.output(x)
+        return logits, new_caches
 
     def grow_depth(self, count: int, zero_init: bool = True) -> None:
         added = []
