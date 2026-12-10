@@ -39,7 +39,7 @@ El asistente pasó de BPE modern30-256 a **símbolos modern30-256**.
 | Narrativo | 1,000 | 1,000 | 1,000 |
 | Técnico Markdown | 1,000 | 1,000 | 1,000 |
 | Técnico plano | 1,000 | 1,000 | 1,000 |
-| Código | 0,930 | 1,000 | 1,000 |
+| Código | 1,000 | 1,000 | 1,000 |
 | Copia 100 | — | 1,000 | — |
 
 ## Estado
@@ -51,7 +51,7 @@ El asistente pasó de BPE modern30-256 a **símbolos modern30-256**.
 | Span | 0,7775 |
 | Copia | 1,000 |
 | Resumen | 1,000 |
-| Código | 0,930 |
+| Código | 1,000 |
 
 ## Límites
 

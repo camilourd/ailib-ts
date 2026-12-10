@@ -1,0 +1,42 @@
+{
+  "name": "sweep-06-symbols",
+  "seed": 1,
+  "arch": "transformer",
+  "variant": "modern",
+  "learningRate": 0.0003,
+  "schedule": "none",
+  "weightDecay": 0.0,
+  "dropout": 0.0,
+  "layerScale": false,
+  "tieEmbedding": false,
+  "moeExperts": 0,
+  "moeTopK": 1,
+  "moeRandom": false,
+  "moeBalance": 0.0,
+  "batchSize": 1,
+  "gradAccum": 8,
+  "activationCheckpoint": false,
+  "startStep": 1100,
+  "resumedFrom": "data/gpu/ckpt-30m-modern-symbols-256.pt",
+  "blocks": 9,
+  "hidden": 1344,
+  "vocabulary": 2058,
+  "parameters": 30183050,
+  "peakMemoryMB": 482.02099609375,
+  "seconds": 0.0002522468566894531,
+  "tokensPerSecond": 17861867771.64461,
+  "bpb_test": 1.7491672155286535,
+  "bpb_external": 1.754079350293953,
+  "moeUsage": [],
+  "domainBpb": {
+    "narrativo": 1.7491672155286535,
+    "tecnico": 2.7152674592079262,
+    "codigo": 1.1881851968228307
+  },
+  "domainMoeUsage": {
+    "narrativo": [],
+    "tecnico": [],
+    "codigo": []
+  },
+  "device": "cuda"
+}

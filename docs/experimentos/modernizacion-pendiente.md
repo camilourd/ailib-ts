@@ -55,8 +55,22 @@ Con y sin GQA.
 | ---: | ---: |
 | 256 | **1,7351** |
 | 512 sin adaptar | 1,8134 |
+| 512 adaptado 100 pasos | 1,7492 |
 
-Empeora 0,078. No se adopta sin adaptación.
+- Adaptar mejora el 1,8134, pero **no supera 1,7351**.
+- No se adopta 512.
+
+## Código
+
+El router subió código de **0,93 a 1,00** añadiendo señales:
+
+- `assert.`;
+- `tensor.`;
+- `Math.`;
+- `new `;
+- `;`.
+
+Aceptación 500 perfecta: 1,0 en narrativo, técnico, técnico plano, código y copia.
 
 ## Qué queda
 

@@ -20,7 +20,7 @@
     },
     "codigo": {
       "rows": 100,
-      "classification": 0.93,
+      "classification": 1.0,
       "copy": 1.0,
       "summary": 1.0
     }

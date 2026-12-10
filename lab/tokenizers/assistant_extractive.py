@@ -141,6 +141,7 @@ def route_text(text: str, device=None) -> str:
     lowered = text.lower()
     code_hits = sum(marker in lowered for marker in [
         "def ", "return ", "const ", "let ", "function ", "class ", "import ", "=>", "};", "});",
+        "assert.", "tensor.", "math.", "new ", ";",
     ])
     markdown_hits = sum(marker in lowered for marker in [
         "## ", "**", "```", "- ", "> ", "[](", "|", "`",

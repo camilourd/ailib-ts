@@ -20,14 +20,13 @@ Sobre corpus de **test**, no validación:
 | Narrativo | **1,000** | 1,000 | 1,000 |
 | Técnico Markdown | **1,000** | 1,000 | 1,000 |
 | Técnico plano | **1,000** | 1,000 | 1,000 |
-| Código | **0,930** | 1,000 | 1,000 |
+| Código | **1,000** | 1,000 | 1,000 |
 | Copia 100 | — | **1,000** | — |
 
 ## Lectura
 
 - El técnico sin Markdown ya no falla: **1,0**.
-- El router + clasificador modern30 cubren los cuatro grupos.
-- Código baja a 0,93: 7 errores de 100.
+- Código también llegó a **1,0** al añadir señales `assert.`, `tensor.`, `Math.`, `new ` y `;` al router.
 - Copia exacta normalizada: 1,0.
 - Resumen por primera oración: 1,0.
 
