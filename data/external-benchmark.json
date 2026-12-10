@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "narrative": "https://www.gutenberg.org/cache/epub/17073/pg17073.txt",
+    "technical": [
+      "Arquitectura",
+      "Economía",
+      "Lingüística",
+      "Astronomía",
+      "Estadística",
+      "Ingeniería civil",
+      "Medicina interna",
+      "Derecho administrativo"
+    ],
+    "code": [
+      "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/base/common/arrays.ts",
+      "https://raw.githubusercontent.com/nodejs/node/main/lib/fs.js",
+      "https://raw.githubusercontent.com/python/cpython/main/Lib/os.py"
+    ]
+  },
+  "results": {
+    "narrativo": {
+      "rows": 100,
+      "classification": 0.97,
+      "copy": 1.0,
+      "summary": 1.0
+    },
+    "tecnico": {
+      "rows": 100,
+      "classification": 0.57,
+      "copy": 1.0,
+      "summary": 1.0
+    },
+    "codigo": {
+      "rows": 100,
+      "classification": 0.95,
+      "copy": 1.0,
+      "summary": 1.0
+    }
+  }
+}
